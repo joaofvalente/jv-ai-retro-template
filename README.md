@@ -6,7 +6,7 @@ A retrospective template your coding agent fills in for you. You give it a date 
 
 ## See it before you read about it
 
-Two real outputs from the [Nordén OneFlow prototype](https://github.com/joaofvalente/norden-experience):
+Two real outputs from the Nordén OneFlow prototype:
 
 - [examples/retro-norden-act-one.html](examples/retro-norden-act-one.html) — first 4 days, 93 pages built
 - [examples/retro-norden-act-two.html](examples/retro-norden-act-two.html) — agent layer, dealer portal, admin backoffice
@@ -79,9 +79,3 @@ Without the scaffold, the agent leans on `git log` alone, and you'll spend more 
 - Wins *and* gaps worth naming honestly
 
 **Less good fit** — research projects, ongoing ops work, docs-only repos, mostly-ad-hoc work. Several sections in the template are flagged `OPTIONAL` so the agent drops them when they don't apply, but if most sections would be dropped, you might want a simpler format.
-
-## Contributing
-
-Found a way to make the template better? Better prompt, cleaner structure, a section that earns its keep? Open a PR.
-
-Built by [@joaofvalente](https://github.com/joaofvalente).
