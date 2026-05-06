@@ -1,60 +1,87 @@
-# Project retrospective template
+# AI Retro Template
 
-A two-file template a coding agent (Claude Code, Cursor, etc.) can fill to produce a styled HTML retrospective for any project. Originally built for the Nordén OneFlow prototype — see [examples/retro-norden-act-one.html](examples/retro-norden-act-one.html) and [examples/retro-norden-act-two.html](examples/retro-norden-act-two.html) as reference outputs.
+A retrospective template your coding agent fills in for you. You give it a date range and your project; it gives you back a self-contained HTML retro that looks polished and reads honestly.
 
-Repo: https://github.com/joaofvalente/jv-ai-retro-template
+> Repo: https://github.com/joaofvalente/jv-ai-retro-template
 
-## Files
+## See it before you read about it
 
-| File | What it is |
+Two real outputs from the [Nordén OneFlow prototype](https://github.com/joaofvalente/norden-experience):
+
+- [examples/retro-norden-act-one.html](examples/retro-norden-act-one.html) — first 4 days, 93 pages built
+- [examples/retro-norden-act-two.html](examples/retro-norden-act-two.html) — agent layer, dealer portal, admin backoffice
+
+Open either file in a browser to see what your retro can look like.
+
+## Quick start
+
+**1. Drop the template into your project**
+
+```bash
+git clone https://github.com/joaofvalente/jv-ai-retro-template.git
+mkdir -p your-project/.docs/retrospectives/template
+cp jv-ai-retro-template/{RETRO_TEMPLATE.html,RETRO_PROMPT.md} \
+   your-project/.docs/retrospectives/template/
+```
+
+**2. Set your brand colors** *(once per team)*
+
+Open `RETRO_TEMPLATE.html` and edit the four variables at the top of `:root`:
+
+```css
+--brand:    #0055FF;   /* primary accent */
+--positive: #2D8A56;   /* "worked well" */
+--negative: #C44B3F;   /* "needs attention" */
+--bg:       #FAFAF8;   /* page background */
+```
+
+Everything else cascades from those four.
+
+**3. Tell your coding agent to use it**
+
+Open Claude Code, Cursor, or any agent in your project and say:
+
+> Read `RETRO_PROMPT.md` and `RETRO_TEMPLATE.html` in `.docs/retrospectives/template/`. Generate a retro for the last two weeks.
+
+The agent will read your git history, project docs, and any `.context/` files, ask you for hours invested, and write the result to `.docs/retrospectives/retro-YYYY-MM-DD.html`.
+
+That's it. Open the file in a browser.
+
+## Get the best results: pair it with a project context scaffold
+
+This template works on any project, but it works **dramatically better** when your project already has a structured context layer the agent can read from.
+
+If you don't already have one, install [jv-project-context-scaffold](https://github.com/joaofvalente/jv-project-context-scaffold) first. It sets up a small `.context/` folder where your agent automatically logs:
+
+- Project overview, current status, blockers
+- Decisions and their rationale
+- Things that didn't work (and why)
+- Progress milestones with ISO dates
+
+When the retro generator runs, it reads those files for free. No git archaeology, no "what were we doing again?" — the source material for an honest retro is already there.
+
+Without the scaffold, the agent leans on `git log` alone, and you'll spend more time answering its questions.
+
+## What's in this repo
+
+| File | What it does |
 |---|---|
-| `RETRO_TEMPLATE.html` | Annotated HTML skeleton. Self-contained CSS + JS, four CSS variables to brand it, `{{PLACEHOLDERS}}` and `<!-- AGENT: ... -->` comments throughout. |
-| `RETRO_PROMPT.md` | The prompt you paste to your coding agent. Tells it what to read, what to compute vs. ask about, tone rules, and how to handle each section. |
+| `RETRO_TEMPLATE.html` | The HTML skeleton. Self-contained CSS + JS. Four brand variables, `{{PLACEHOLDERS}}` and `<!-- AGENT: ... -->` instructions throughout. |
+| `RETRO_PROMPT.md` | The prompt your agent reads. Tells it what data to pull from, what to compute vs ask about, tone rules, and how to handle each section. |
+| `examples/` | Two reference outputs from a real project. |
 
-## How to use it
+## Is this the right template for your project?
 
-1. **Drop both files into the target project**, e.g. `your-project/.docs/retrospectives/template/`.
-2. **Edit the four `:root` brand variables** at the top of `RETRO_TEMPLATE.html`:
-   ```css
-   --brand:    #0055FF;   /* primary accent */
-   --positive: #2D8A56;   /* "worked well" */
-   --negative: #C44B3F;   /* "needs attention" */
-   --bg:       #FAFAF8;   /* page background */
-   ```
-3. **Paste `RETRO_PROMPT.md` to your coding agent.** Attach `RETRO_TEMPLATE.html` as context (or just say "read the template in this directory"). Tell it the retro window — start date, end date.
-4. **Answer when it asks for hours invested**, and any other subjective inputs the prompt flags.
-5. The agent writes a new file at `.docs/retrospectives/retro-YYYY-MM-DD.html`. Open it in a browser.
-
-## What good output looks like
-
-Reference outputs in [`examples/`](examples/):
-- [retro-norden-act-one.html](examples/retro-norden-act-one.html) — first act, ~93 pages built, 4 days
-- [retro-norden-act-two.html](examples/retro-norden-act-two.html) — second act, agent layer + portals + admin
-
-Both share the same skeleton this template ships. The visual identity is cohesive but the content is project-specific.
-
-## Caveat: this template assumes a build-style project
-
-The structure was designed for projects with:
-- A definable retro window (a sprint, a phase, a quarter — not "ongoing forever")
+**Good fit** — projects with:
+- A definable retro window (a sprint, a phase, a quarter)
 - Discrete phases or themes inside that window
 - Code metrics worth counting (LOC, files, commits)
-- A human/AI collaboration story worth telling
-- Both wins and gaps worth naming
+- Wins *and* gaps worth naming honestly
 
-Several sections are marked `OPTIONAL` for projects that don't fit that mold — research, ops, docs-only, mostly-ad-hoc work. Drop them rather than pad them. A 6-section retro that's all true beats a 12-section retro padded with filler.
+**Less good fit** — research projects, ongoing ops work, docs-only repos, mostly-ad-hoc work. Several sections in the template are flagged `OPTIONAL` so the agent drops them when they don't apply, but if most sections would be dropped, you might want a simpler format.
 
-If your project doesn't have phases, drop the Timeline + Phase Sections + Journey Curve. If it isn't an AI collab, drop the Roles row + Collaboration Model. The remaining Header / Overview / Findings / Honest Assessment / Learnings / Footer is enough on its own.
+## Contributing
 
-## What this template doesn't do
+Found a way to make the template better? Better prompt, cleaner structure, a section that earns its keep? Open a PR.
 
-- **No screenshots.** The template doesn't include any image surface. If you want screenshots in your retro, add them yourself or extend the prompt.
-- **No theme switcher.** Light only. The dark Collaboration Model section is intentional, not a dark mode.
-- **No print stylesheet.** Looks fine in browser print preview but not optimized.
-- **No automation.** This is an agent prompt, not a CLI. There's no `npx generate-retro` — you pipe it through the agent of your choice.
-
-## Sharing it
-
-Easiest path: copy both files into your team's docs repo / wiki / Drive. The HTML is self-contained (one Google Fonts import, no other dependencies). Anyone can fork the four brand variables and they're done.
-
-If you improve the template (better prompt, cleaner structure, new section), open a PR at https://github.com/joaofvalente/jv-ai-retro-template.
+Built by [@joaofvalente](https://github.com/joaofvalente).
