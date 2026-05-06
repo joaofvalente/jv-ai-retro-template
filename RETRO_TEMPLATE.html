@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════════════════════
+  PROJECT RETROSPECTIVE — TEMPLATE
+  ═══════════════════════════════════════════════════════════════════════════════
+
+  HOW TO USE THIS FILE
+  --------------------
+  This file is a skeleton. A coding agent reads it together with RETRO_PROMPT.md
+  and produces a self-contained retro HTML for one project.
+
+  Workflow:
+    1. (One-time per team) Edit the four BRAND TOKENS in :root below.
+    2. Hand this file + RETRO_PROMPT.md to your coding agent.
+    3. The agent fills {{PLACEHOLDERS}}, follows <!-- AGENT: ... --> instructions,
+       removes any sections marked OPTIONAL that don't apply, and writes a new
+       file (e.g. retro-YYYY-MM-DD.html) — leaving this template untouched.
+
+  CONVENTIONS THE AGENT FOLLOWS
+  -----------------------------
+  • {{PLACEHOLDER}}                — replace with the value (no quotes/braces left).
+  • <!-- AGENT: instruction -->    — read, act on, then DELETE before outputting.
+  • <!-- AGENT: REPEAT ... -->     — clone the next sibling block N times.
+  • <!-- AGENT: OPTIONAL ... -->   — drop the marked block if not applicable.
+  • Never invent metrics. If a number isn't in the project's data, omit the stat
+    or ask the user. Padding sections with filler is worse than dropping them.
+  ═══════════════════════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{PROJECT_NAME}}: {{RETRO_TITLE}}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /*
+    ─────────────────────────────────────────────────────────────────────────
+    BRAND TOKENS — swap these four values to rebrand the retro for your team.
+    Everything else cascades from these. The other tokens below are visual
+    machinery (surfaces, dark mode for the collaboration section, neutrals)
+    and you usually leave them alone.
+    ─────────────────────────────────────────────────────────────────────────
+  */
+  :root {
+    --brand:    #0055FF;   /* primary accent (links, highlights, current marker) */
+    --positive: #2D8A56;   /* "worked well" / breakthroughs */
+    --negative: #C44B3F;   /* "needs attention" / setbacks */
+    --bg:       #FAFAF8;   /* page background */
+
+    /* — Visual machinery (advanced) — */
+    --accent: var(--brand);
+    --surface: #FFFFFF;
+    --text: #1D1D1F;
+    --text-secondary: #6E6E73;
+    --warning: #D4920B;
+    --border: #E5E5E5;
+    --dark-surface: #1D1D1F;
+    --dark-text: #FAFAF8;
+    --dark-secondary: #9A9A9A;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header-wrap { background: #F1F0ED; padding-bottom: 100px; }
+  .header { max-width: 1200px; margin: 0 auto; padding: 72px 40px 0; }
+  .header .overline {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-secondary); margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: clamp(48px, 7vw, 84px); font-weight: 700;
+    letter-spacing: -0.04em; line-height: 1; margin-bottom: 32px; color: var(--text);
+  }
+  .header-sub {
+    font-size: 15px; color: var(--text-secondary); line-height: 1.55; max-width: 680px;
+  }
+  .header-sub strong { color: var(--text); font-weight: 600; }
+  .header-meta {
+    margin-top: 16px; display: flex; gap: 20px;
+    font-size: 12px; color: var(--text-secondary);
+  }
+  .header-meta span { position: relative; }
+  .header-meta span + span::before {
+    content: ''; position: absolute; left: -10px; top: 2px; bottom: 2px;
+    width: 1px; background: var(--border);
+  }
+
+  /* ── Overview ── */
+  .overview {
+    max-width: 1200px; margin: 0 auto; padding: 0 40px 64px;
+    margin-top: -60px; position: relative; z-index: 1;
+  }
+  .overview-hero {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    align-items: start; margin-bottom: 48px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .oh-col { padding: 32px 36px; }
+  .oh-col:last-child { border-left: 1px solid var(--border); }
+  .oh-col .oh-label {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-secondary); margin-bottom: 20px; font-weight: 500;
+  }
+  .oh-big {
+    font-size: clamp(56px, 7vw, 80px); font-weight: 700;
+    letter-spacing: -0.04em; line-height: 0.9; margin-bottom: 4px;
+  }
+  .oh-big-label { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+  .oh-row { display: flex; gap: 28px; }
+  .oh-stat { display: flex; flex-direction: column; }
+  .oh-stat-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .oh-stat-lbl { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
+
+  /* ── Roles ── */
+  .roles-row { display: flex; gap: 60px; }
+  .roles-col { flex: 1; }
+  .roles-col h3 {
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-secondary); font-weight: 500; margin-bottom: 10px;
+  }
+  .roles-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rpill {
+    font-size: 12px; padding: 4px 10px;
+    color: var(--text-secondary); border: 1px solid var(--border);
+  }
+  .rpill.h { border-left: 2px solid var(--warning); }
+  .rpill.a { border-left: 2px solid var(--accent); }
+
+  /* ── Journey SVG ── */
+  .journey-section { background: #F6F5F3; padding: 72px 0 64px; margin-bottom: 80px; }
+  .journey-header { max-width: 1200px; margin: 0 auto 28px; padding: 0 40px; }
+  .journey-label {
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-secondary); font-weight: 500;
+  }
+  .journey-scroll-outer {
+    overflow-x: scroll; overflow-y: hidden;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .journey-scroll-outer::-webkit-scrollbar { display: none; }
+  .journey-svg-wrap { display: block; box-sizing: border-box; }
+  .journey-svg-wrap svg { display: block; width: 1800px; height: 320px; }
+  .journey-legend { display: flex; gap: 24px; margin-top: 20px; }
+  .journey-legend-item {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 8px; color: var(--text-secondary);
+  }
+  .journey-legend-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  /* ── Phase sections ── */
+  .phases { max-width: 1200px; margin: 0 auto; padding: 0 40px 80px; overflow: hidden; }
+  .phase-section { margin-bottom: 80px; }
+  .phase-section:last-child { margin-bottom: 0; }
+
+  .section-divider { max-width: 1400px; margin: 0 auto; padding: 0 40px; height: 1px; overflow: hidden; }
+  .section-divider::after {
+    content: ''; display: block; height: 1px; background: var(--border);
+    margin-left: -80px; margin-right: -80px;
+  }
+  .phase-header { margin-bottom: 28px; }
+  .phase-header-row { display: flex; align-items: baseline; gap: 12px; }
+  .phase-number {
+    font-size: 48px; font-weight: 700; color: var(--border);
+    line-height: 1; letter-spacing: -0.03em;
+  }
+  .phase-title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .phase-meta-inline {
+    display: flex; gap: 16px; font-size: 12px;
+    color: var(--text-secondary); margin-top: 6px;
+  }
+  .phase-meta-inline span { position: relative; }
+  .phase-meta-inline span + span::before {
+    content: ''; position: absolute; left: -8px; top: 2px; bottom: 2px;
+    width: 1px; background: var(--border);
+  }
+
+  .moments-wrap { position: relative; overflow: visible; }
+  .moments-wrap .vline {
+    position: absolute; top: -4px; bottom: -16px; width: 1px;
+    background: var(--border); pointer-events: none;
+  }
+  .moments-wrap .vline-1 { left: 33.333%; }
+  .moments-wrap .vline-2 { left: 66.666%; }
+  .moments-wrap .hline {
+    position: absolute; left: -16px; right: -16px; height: 1px;
+    background: var(--border); pointer-events: none;
+  }
+  .moments-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+  .moment-card { padding: 24px 20px; position: relative; }
+  .moment-card:nth-child(3n+1) { padding-left: 0; }
+  .moment-card:nth-child(3n) { padding-right: 0; }
+  @media (max-width: 1024px) {
+    .moments-grid { grid-template-columns: repeat(2, 1fr); }
+    .moments-wrap .vline-2 { display: none; }
+    .moments-wrap .vline-1 { left: 50%; }
+  }
+
+  .moment-sentiment {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 10px; padding: 3px 8px; font-weight: 500;
+  }
+  .moment-card.peak    .moment-sentiment { color: var(--positive);       background: #EDF7F0; }
+  .moment-card.valley  .moment-sentiment { color: var(--negative);       background: #FAEEEC; }
+  .moment-card.climb   .moment-sentiment { color: var(--accent);         background: #EDF2FF; }
+  .moment-card.steady  .moment-sentiment { color: var(--text-secondary); background: #F3F3F2; }
+
+  .moment-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .moment-desc  { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+  .moment-metric { margin-top: 12px; font-size: 13px; font-weight: 500; color: var(--text); }
+  .moment-metric span { font-weight: 700; color: var(--accent); }
+
+  /* ── Dark section (Collaboration) ── */
+  .dark-section {
+    background: var(--dark-surface); color: var(--dark-text);
+    padding: 120px 0; margin: 60px 0;
+  }
+  .dark-section .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .dark-section h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .dark-section .section-subtitle {
+    font-size: 16px; color: var(--dark-secondary); margin-bottom: 40px;
+    max-width: 640px; line-height: 1.5;
+  }
+  .collab-cell { background: var(--dark-surface); border-right: 1px solid #333; }
+  .collab-cell--last { border-right: none; }
+
+  .insight-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1px; background: #333;
+  }
+
+  /* ── Learnings ── */
+  .learnings { max-width: 1200px; margin: 0 auto; padding: 40px 40px 0; overflow: hidden; }
+  .learnings h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 32px; }
+  .learnings-wrap { position: relative; overflow: visible; }
+  .learnings-wrap .vline {
+    position: absolute; top: -4px; bottom: -16px; width: 1px;
+    background: var(--border); pointer-events: none;
+  }
+  .learnings-wrap .vline-1 { left: 33.333%; }
+  .learnings-wrap .vline-2 { left: 66.666%; }
+  .learnings-wrap .hline {
+    position: absolute; left: -16px; right: -16px; height: 1px;
+    background: var(--border); pointer-events: none;
+  }
+  .learning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+  .learning-card { padding: 24px 20px; }
+  .learning-card:nth-child(3n+1) { padding-left: 0; }
+  .learning-card:nth-child(3n) { padding-right: 0; }
+  .learning-number {
+    font-size: 40px; font-weight: 700; color: var(--border);
+    line-height: 1; margin-bottom: 12px;
+  }
+  .learning-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .learning-text  { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* ── Timeline ── */
+  .timeline { max-width: none; margin: 0 0 80px; padding: 0; }
+  .tl-scroll {
+    overflow-x: auto; overflow-y: hidden;
+    scrollbar-width: none; -ms-overflow-style: none;
+    padding-left: max(40px, calc((100vw - 1120px) / 2));
+    padding-top: 28px; margin-top: -28px;
+  }
+  .tl-scroll::-webkit-scrollbar { display: none; }
+  .timeline h2 {
+    max-width: 1200px; margin: 0 auto 28px; padding: 0 40px;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-secondary); font-weight: 500;
+  }
+  .tl-track { display: inline-flex; align-items: start; position: relative; padding-right: 40px; }
+  /*
+    AGENT: timeline track has TWO rules below — solid line for "done" steps,
+    dashed line for "future". Recompute the widths based on item count:
+      done_width   = (done_count) * 124
+      future_width = (future_count) * 124
+    Each .tl-item is 124px wide. Update the inline styles on tl-track::before
+    and tl-track::after via the two CSS rules below if your counts differ.
+  */
+  .tl-track::before {
+    content: ''; position: absolute; top: 6px; left: 0;
+    width: {{TL_DONE_WIDTH_PX}}px; /* AGENT: done_count * 124 */
+    height: 2px; background: var(--text);
+  }
+  .tl-track::after {
+    content: ''; position: absolute; top: 6px;
+    left: {{TL_DONE_WIDTH_PX}}px;
+    width: {{TL_FUTURE_WIDTH_PX}}px; /* AGENT: future_count * 124 */
+    height: 2px; border-top: 2px dashed var(--border);
+  }
+  .tl-item { padding-right: 16px; position: relative; padding-top: 22px; flex: 0 0 124px; width: 124px; }
+  .tl-item::before {
+    content: ''; width: 7px; height: 7px; background: var(--text);
+    display: block; position: absolute; top: 0; left: 0; z-index: 1;
+  }
+  .tl-item.done::before   { background: var(--text); }
+  .tl-item.future::before { background: var(--border); }
+  .tl-item.future         { opacity: 0.35; }
+  .tl-item.current        { position: relative; margin-right: 20px; }
+  .tl-item.current::after {
+    content: ''; position: absolute; top: 1px; right: -17px;
+    width: 7px; height: 7px; background: var(--accent); z-index: 2;
+  }
+  .tl-marker-label {
+    position: absolute; top: -16px; right: -14px;
+    font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; white-space: nowrap;
+    transform: translateX(50%);
+  }
+  .tl-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; letter-spacing: -0.01em; white-space: nowrap; }
+  .tl-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.4; margin-bottom: 6px; }
+  .tl-meta { font-size: 11px; color: var(--text-secondary); }
+  .tl-meta strong { color: var(--text); font-weight: 600; }
+
+  /* ── Key findings ── */
+  .findings-section { max-width: 1200px; margin: 0 auto; padding: 0 40px 80px; overflow: hidden; }
+  .findings-section h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .findings-subtitle {
+    font-size: 16px; color: var(--text-secondary); margin-bottom: 32px;
+    max-width: 640px; line-height: 1.5;
+  }
+  .findings-wrap { position: relative; overflow: visible; }
+  .findings-wrap .vline {
+    position: absolute; top: -4px; bottom: -16px; width: 1px;
+    background: var(--border); pointer-events: none;
+  }
+  .findings-wrap .vline-1 { left: 33.333%; }
+  .findings-wrap .vline-2 { left: 66.666%; }
+  .findings-wrap .hline {
+    position: absolute; left: -16px; right: -16px; height: 1px;
+    background: var(--border); pointer-events: none;
+  }
+  .findings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+  .finding-card { padding: 24px 20px; position: relative; }
+  .finding-card:nth-child(3n+1) { padding-left: 0; }
+  .finding-card:nth-child(3n) { padding-right: 0; }
+  .finding-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 8px; font-weight: 500; margin-bottom: 10px;
+  }
+  .finding-card.positive .finding-tag { color: var(--positive); background: #EDF7F0; }
+  .finding-card.negative .finding-tag { color: var(--negative); background: #FAEEEC; }
+  .finding-card.neutral  .finding-tag { color: var(--accent);   background: #EDF2FF; }
+  .finding-number {
+    font-size: 40px; font-weight: 700; color: var(--border);
+    line-height: 1; margin-bottom: 12px;
+  }
+  .finding-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .finding-evidence {
+    font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px;
+  }
+  .finding-so-what { font-size: 13px; font-weight: 500; color: var(--text); }
+  .finding-so-what span { font-weight: 700; color: var(--accent); }
+
+  /* ── Footer ── */
+  .footer-wrap { background: #F1F0ED; margin-top: 80px; }
+  .footer { max-width: 1200px; margin: 0 auto; padding: 56px 40px; }
+  .footer-note {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+    max-width: 680px; margin-bottom: 32px;
+  }
+  .footer-note strong { color: var(--text); font-weight: 600; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 24px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text-secondary);
+  }
+  .footer-bottom .footer-meta { display: flex; gap: 16px; }
+  .footer-bottom .footer-meta span { position: relative; }
+  .footer-bottom .footer-meta span + span::before {
+    content: ''; position: absolute; left: -8px; top: 2px; bottom: 2px;
+    width: 1px; background: var(--border);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .header { padding: 48px 32px 0; }
+    .overview { padding: 0 32px 64px; }
+    .phases, .learnings, .findings-section, .honest-section { padding-left: 32px; padding-right: 32px; }
+    .dark-section .section-inner { padding: 0 32px; }
+    .journey-header { padding: 0 32px; }
+    .overview-hero { grid-template-columns: 1fr; }
+    .oh-col:last-child { border-left: none; border-top: 1px solid var(--border); }
+    .roles-row { gap: 40px; }
+    .moments-grid, .findings-grid, .learning-grid { grid-template-columns: repeat(2, 1fr); }
+    .moment-card:nth-child(3n+1)  { padding-left: 20px; }
+    .moment-card:nth-child(3n)    { padding-right: 20px; }
+    .moment-card:nth-child(2n+1)  { padding-left: 0; }
+    .moment-card:nth-child(2n)    { padding-right: 0; }
+    .finding-card:nth-child(3n+1) { padding-left: 20px; }
+    .finding-card:nth-child(3n)   { padding-right: 20px; }
+    .finding-card:nth-child(2n+1) { padding-left: 0; }
+    .finding-card:nth-child(2n)   { padding-right: 0; }
+    .learning-card:nth-child(3n+1){ padding-left: 20px; }
+    .learning-card:nth-child(3n)  { padding-right: 20px; }
+    .learning-card:nth-child(2n+1){ padding-left: 0; }
+    .learning-card:nth-child(2n)  { padding-right: 0; }
+    .honest-grid { grid-template-columns: 1fr !important; }
+    .honest-left { padding-right: 0 !important; padding-bottom: 32px; }
+    .honest-right { padding-left: 0 !important; border-left: none !important; border-top: 1px solid var(--border); padding-top: 32px; }
+    .collab-grid { grid-template-columns: repeat(3, 1fr) !important; }
+    .collab-cell:nth-child(-n+3) { border-bottom: 1px solid #333; }
+    .collab-cell:nth-child(3) { border-right: none; }
+    .collab-cell--last { border-right: none; }
+    .insight-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .timeline h2 { padding-left: 32px; padding-right: 32px; }
+    .tl-scroll { padding-left: 32px; }
+    .tl-track { padding-right: 32px; }
+  }
+  @media (max-width: 640px) {
+    .header { padding: 40px 20px 0; }
+    .header-wrap { padding-bottom: 60px; }
+    .overview { padding: 0 20px 48px; margin-top: -40px; }
+    .phases, .learnings, .findings-section, .honest-section { padding-left: 20px; padding-right: 20px; }
+    .timeline h2 { padding-left: 20px; padding-right: 20px; }
+    .tl-scroll { padding-left: 20px; }
+    .tl-track { padding-right: 20px; }
+    .dark-section .section-inner { padding: 0 20px; }
+    .dark-section { padding: 80px 0; margin: 40px 0; }
+    .journey-header { padding: 0 20px; }
+    .footer { padding: 40px 20px; }
+    .header-meta { flex-wrap: wrap; gap: 10px; }
+    .oh-col { padding: 24px 20px; }
+    .oh-row { gap: 16px; flex-wrap: wrap; }
+    .oh-stat-val { font-size: 18px; }
+    .roles-row { flex-direction: column; gap: 28px; }
+    .moments-grid, .findings-grid, .learning-grid, .insight-grid { grid-template-columns: 1fr; }
+    .moment-card:nth-child(n)  { padding-left: 0; padding-right: 0; }
+    .finding-card:nth-child(n) { padding-left: 0; padding-right: 0; }
+    .learning-card:nth-child(n) { padding-left: 0; padding-right: 0; }
+    .collab-grid { grid-template-columns: 1fr !important; }
+    .collab-cell { border-right: none; border-bottom: 1px solid #333; }
+    .collab-cell--last { border-bottom: none; }
+    .honest-left { padding-right: 0 !important; padding-bottom: 24px; }
+    .honest-right { padding-left: 0 !important; padding-top: 24px; }
+    .phase-section { margin-bottom: 56px; }
+    .phase-number { font-size: 36px; }
+    .section-divider { margin-bottom: 48px !important; }
+    .tl-scroll { margin-left: -20px; margin-right: -20px; padding-left: 20px; }
+    .tl-track { padding-right: 20px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+
+  /* ── Sticky TOC bar ── */
+  .toc-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250, 250, 248, 0.92);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-100%); transition: transform 200ms ease-out;
+  }
+  .toc-bar.visible { transform: translateY(0); }
+  .toc-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 40px;
+    display: flex; align-items: center; gap: 0; height: 44px;
+  }
+  .toc-item {
+    font-size: 12px; color: var(--text-secondary); padding: 0 16px;
+    height: 44px; display: flex; align-items: center; cursor: pointer;
+    border-bottom: 2px solid transparent; white-space: nowrap;
+    transition: color 120ms ease, border-color 120ms ease; text-decoration: none;
+  }
+  .toc-item:first-child { padding-left: 0; }
+  .toc-item:hover { color: var(--text); }
+  .toc-item.active { color: var(--text); border-bottom-color: var(--text); }
+  @media (max-width: 640px) {
+    .toc-inner {
+      max-width: none; margin: 0; padding: 0 20px;
+      overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: none; -ms-overflow-style: none; flex-wrap: nowrap;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-item { padding: 0 14px; font-size: 11px; flex-shrink: 0; }
+    .toc-item:first-child { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!--
+  AGENT: Sticky TOC.
+  Drop anchors for sections you've omitted (e.g. drop "#s-timeline" if you
+  remove the Timeline section). Order should match the sections below.
+-->
+<nav class="toc-bar" id="tocBar">
+  <div class="toc-inner">
+    <a class="toc-item" href="#s-timeline">Timeline</a>
+    <a class="toc-item" href="#s-phases">How it unfolded</a>
+    <a class="toc-item" href="#s-findings">Key findings</a>
+    <a class="toc-item" href="#s-collab">Collaboration model</a>
+    <a class="toc-item" href="#s-learnings">Learnings</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- HEADER                                  -->
+<!-- ═══════════════════════════════════════ -->
+<!--
+  AGENT: 1–3 sub-paragraphs. First sets context (what the project was at the
+  start of this retro window). Second narrates what happened in this window.
+  Third frames what's ahead. Use <strong> for the line that captures the spirit
+  of the retro. No marketing voice. Match the project's real tone.
+-->
+<div class="header-wrap">
+<div class="header">
+  <div class="overline">{{PROJECT_NAME}}</div>
+  <h1>{{RETRO_TITLE}}</h1>
+  <p class="header-sub" style="margin-bottom: 16px;">{{HEADER_PARAGRAPH_1}}</p>
+  <p class="header-sub" style="margin-bottom: 16px;">{{HEADER_PARAGRAPH_2}}</p>
+  <p class="header-sub">{{HEADER_PARAGRAPH_3}}</p>
+  <div class="header-meta">
+    <span>{{RETRO_DATE}}</span>
+    <span>{{PRIMARY_AUTHOR}}</span>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- OVERVIEW                                -->
+<!-- ═══════════════════════════════════════ -->
+<!--
+  AGENT: Two-column hero. Left = cumulative state at end of this retro window.
+  Right = what THIS retro window contributed (deltas). Use the brand color
+  (style="color: var(--accent);") on the right column's hero number + stat
+  values to visually distinguish "new this window".
+
+  Compute these from real data:
+    {{STAT_CUMULATIVE_HERO}}      — biggest headline number (pages, surfaces, modules…)
+    {{STAT_CUMULATIVE_HERO_LBL}}  — short sentence describing what it counts
+    {{STAT_CUMULATIVE_*}}         — 3 supporting stats (source files, LOC, commits)
+    {{STAT_DELTA_HERO}}           — biggest headline delta (hours, days, new units)
+    {{STAT_DELTA_HERO_LBL}}       — short sentence
+    {{STAT_DELTA_*}}              — 3 supporting deltas
+
+  If a stat is unknown, omit that .oh-stat block. Don't fabricate numbers.
+-->
+<div class="overview">
+
+  <div class="overview-hero">
+    <div class="oh-col">
+      <div class="oh-label">Where it stands now</div>
+      <div class="oh-big">{{STAT_CUMULATIVE_HERO}}</div>
+      <div class="oh-big-label">{{STAT_CUMULATIVE_HERO_LBL}}</div>
+      <div class="oh-row">
+        <div class="oh-stat"><span class="oh-stat-val">{{STAT_CUMULATIVE_1_VAL}}</span><span class="oh-stat-lbl">{{STAT_CUMULATIVE_1_LBL}}</span></div>
+        <div class="oh-stat"><span class="oh-stat-val">{{STAT_CUMULATIVE_2_VAL}}</span><span class="oh-stat-lbl">{{STAT_CUMULATIVE_2_LBL}}</span></div>
+        <div class="oh-stat"><span class="oh-stat-val">{{STAT_CUMULATIVE_3_VAL}}</span><span class="oh-stat-lbl">{{STAT_CUMULATIVE_3_LBL}}</span></div>
+      </div>
+    </div>
+    <div class="oh-col">
+      <div class="oh-label">What this window added</div>
+      <div class="oh-big" style="color: var(--accent);">{{STAT_DELTA_HERO}}</div>
+      <div class="oh-big-label">{{STAT_DELTA_HERO_LBL}}</div>
+      <div class="oh-row">
+        <div class="oh-stat"><span class="oh-stat-val" style="color: var(--accent);">{{STAT_DELTA_1_VAL}}</span><span class="oh-stat-lbl">{{STAT_DELTA_1_LBL}}</span></div>
+        <div class="oh-stat"><span class="oh-stat-val" style="color: var(--accent);">{{STAT_DELTA_2_VAL}}</span><span class="oh-stat-lbl">{{STAT_DELTA_2_LBL}}</span></div>
+        <div class="oh-stat"><span class="oh-stat-val" style="color: var(--accent);">{{STAT_DELTA_3_VAL}}</span><span class="oh-stat-lbl">{{STAT_DELTA_3_LBL}}</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!--
+    AGENT: Roles row. Two columns: human contributions vs AI contributions.
+    4–9 short pills per side. Use real, specific contributions — not generic
+    ones like "wrote code". OPTIONAL: drop this whole .roles-row if the
+    project wasn't a human/AI collaboration.
+  -->
+  <div class="roles-row">
+    <div class="roles-col">
+      <h3>Human role</h3>
+      <div class="roles-pills">
+        <!-- AGENT: REPEAT for each human contribution (4–9 total) -->
+        <span class="rpill h">{{HUMAN_PILL}}</span>
+      </div>
+    </div>
+    <div class="roles-col">
+      <h3>AI role</h3>
+      <div class="roles-pills">
+        <!-- AGENT: REPEAT for each AI contribution (4–9 total) -->
+        <span class="rpill a">{{AI_PILL}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider" style="margin-bottom: 80px;"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- TIMELINE  (OPTIONAL — drop if no distinct phases) -->
+<!-- ═══════════════════════════════════════ -->
+<!--
+  AGENT: Horizontal phase timeline. One .tl-item per phase. Each item is
+  124px wide. Phases the team has finished get class "done"; phases ahead get
+  "future"; the most recent done phase can also get "current" + a tl-marker-label
+  if there's a meaningful checkpoint to call out (e.g. "Foundation complete").
+
+  Update the two CSS rules at the top — .tl-track::before/::after — so the
+  solid line covers exactly the done items and the dashed line covers exactly
+  the future items. Math: width_px = item_count * 124.
+
+  OPTIONAL: drop this whole #s-timeline block if the project doesn't divide
+  into discrete phases (e.g. continuous trickle of changes).
+-->
+<div class="timeline" id="s-timeline">
+  <h2>Timeline</h2>
+  <div class="tl-scroll">
+  <div class="tl-track">
+    <!-- AGENT: REPEAT one .tl-item per phase. Example shows the 3 variants. -->
+    <div class="tl-item done">
+      <div class="tl-name">{{PHASE_NUMBER}} · {{PHASE_NAME}}</div>
+      <div class="tl-desc">{{PHASE_SHORT_DESC}}</div>
+      <div class="tl-meta"><strong>{{PHASE_DATE}}</strong> · {{PHASE_HOURS}}</div>
+    </div>
+    <div class="tl-item done current">
+      <span class="tl-marker-label">{{CHECKPOINT_LABEL}}</span>
+      <div class="tl-name">{{PHASE_NUMBER}} · {{PHASE_NAME}}</div>
+      <div class="tl-desc">{{PHASE_SHORT_DESC}}</div>
+      <div class="tl-meta"><strong>{{PHASE_DATE}}</strong> · {{PHASE_HOURS}}</div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-name">Next</div>
+      <div class="tl-desc">{{NEXT_PHASE_HINT}}</div>
+      <div class="tl-meta">Ahead</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- JOURNEY CURVE  (OPTIONAL — drop if hard to plot honestly) -->
+<!-- ═══════════════════════════════════════ -->
+<!--
+  AGENT: Confidence/momentum curve. The project's emotional and technical
+  trajectory plotted as one continuous line over time, with inflection-point
+  dots marking moments worth naming.
+
+  HOW TO BUILD IT:
+    1. List 5–12 inflection points from the project history (breakthroughs,
+       setbacks, checkpoints). Order chronologically.
+    2. X coordinates: spread across the SVG width. With ~10 points and
+       width=1800, space them ~150–200 units apart, leaving margin at each end.
+    3. Y coordinates: 0 = top (high confidence), 180 = baseline, 240 = low.
+       Plot each point at the height that reflects the real morale at that
+       moment. Be honest — valleys exist.
+    4. Curve: draw ONE continuous cubic-bezier <path> through all points.
+       Use the path syntax shown below as a starting pattern. Keep it
+       smooth — don't kink the line.
+    5. Forward-looking dashed extension at the end signals "what's next".
+
+    Color rules (match circle fills):
+      breakthrough = #2D8A56 (positive)
+      setback      = #C44B3F (negative)
+      checkpoint   = #1D1D1F (text)
+      current      = #0055FF (accent), radius 6 instead of 5
+
+    Phase labels under the baseline: one per phase, at x=phase-center.
+
+  If you don't have enough material to plot honestly, DROP this whole
+  .journey-section block.
+-->
+<div class="journey-section">
+  <div class="journey-header">
+    <div class="journey-label">Confidence and momentum over time</div>
+    <div class="journey-legend" style="opacity: 0.5; margin-top: 8px;">
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #2D8A56;"></div> Breakthrough</div>
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #C44B3F;"></div> Setback</div>
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #1D1D1F;"></div> Checkpoint</div>
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #0055FF;"></div> Current</div>
+    </div>
+  </div>
+<div class="journey-scroll-outer">
+  <div class="journey-svg-wrap">
+    <svg viewBox="-60 -20 1860 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMid meet">
+      <!-- AGENT: Vertical phase boundary lines. One per phase, at x=phase-center. -->
+      <line x1="200" y1="-20" x2="200" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="600" y1="-20" x2="600" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="1000" y1="-20" x2="1000" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="1400" y1="-20" x2="1400" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+
+      <!-- Horizontal reference lines + baseline -->
+      <line x1="-60" y1="60"  x2="1800" y2="60"  stroke="#E5E5E5" stroke-width="0.5" stroke-dasharray="2,6"/>
+      <line x1="-60" y1="120" x2="1800" y2="120" stroke="#E5E5E5" stroke-width="0.5" stroke-dasharray="2,6"/>
+      <line x1="-60" y1="180" x2="1800" y2="180" stroke="#D9D7D4" stroke-width="1"/>
+
+      <!-- AGENT: Phase labels. Repeat one pair per phase. -->
+      <text x="200" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">{{PHASE_LABEL_UPPER}}</text>
+      <text x="200" y="290" font-size="9"  fill="#D4D3D0" font-family="Inter, sans-serif">{{PHASE_DATE}}</text>
+
+      <!--
+        AGENT: The curve itself. Replace this <path> with one continuous cubic
+        bezier through your inflection points. Pattern: M x0,y0 C cx1,cy1 cx2,cy2 x1,y1 C ...
+        Aim for visual smoothness — control points slightly biased toward the
+        next/previous point, not vertical kinks.
+      -->
+      <path d="M0,180 C100,160 200,80 400,60 C600,50 800,180 1000,120 C1200,40 1400,30 1700,20"
+        fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Forward-looking dashed extension -->
+      <path d="M1700,20 C1740,18 1770,22 1800,25"
+        fill="none" stroke="#BBBAB8" stroke-width="1.5" stroke-dasharray="6,6" stroke-linecap="round"/>
+      <text x="1810" y="29" font-size="9" fill="#BBBAB8" font-family="Inter, sans-serif" font-style="italic">?</text>
+
+      <!--
+        AGENT: Inflection point dots. Repeat per moment. Keep labels short.
+        Use line + dasharray when the label needs to sit further from the dot.
+      -->
+      <circle cx="400" cy="60" r="5" fill="#2D8A56"/>
+      <text x="400" y="50" font-size="9.5" fill="#2D8A56" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">{{INFLECTION_LABEL}}</text>
+
+      <!-- AGENT: The "current" marker — final dot, brand color, radius 6. -->
+      <circle cx="1700" cy="20" r="6" fill="#0055FF"/>
+      <text x="1700" y="8" font-size="9.5" fill="#0055FF" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">{{CURRENT_LABEL}}</text>
+    </svg>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PHASE DETAILS  (OPTIONAL — drop if no phases ≥3 days) -->
+<!-- ═══════════════════════════════════════ -->
+<!--
+  AGENT: One .phase-section per major phase. Each phase has 3–6 .moment-card
+  children explaining what happened, what worked, what didn't, and what it
+  cost. Sentiment classes:
+    .peak    — major win / breakthrough
+    .climb   — solid progress, building toward something
+    .valley  — setback, rework, painful realization
+    .steady  — consistent, expected, "just shipped"
+
+  Use the matching arrow glyph in the .moment-sentiment label:
+    peak: ↑ (&#8593;)   climb: ↗ (&#8599;)   valley: ↓ (&#8595;)   steady: → (&#8594;)
+
+  Each card needs: short sentiment label, title (1 line), description (2–4
+  sentences with concrete evidence — file counts, decisions, quotes), optional
+  metric line that names the impact / decision / lesson.
+
+  Lead with the ONE label you want next to "Impact:" / "Decision:" / "Lesson:".
+  No filler. If the phase only had two real moments, ship two cards.
+-->
+<div class="phases" id="s-phases">
+
+  <div style="margin-bottom: 64px;">
+    <h2 style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px;">{{PHASES_HEADING}}</h2>
+    <p style="font-size: 16px; color: var(--text-secondary); max-width: 640px; line-height: 1.5;">{{PHASES_SUBTITLE}}</p>
+  </div>
+
+  <!-- AGENT: REPEAT one .phase-section per phase. -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">{{PHASE_NUMBER}}</span>
+        <span class="phase-title">{{PHASE_NAME}}</span>
+      </div>
+      <div class="phase-meta-inline">
+        <span>{{PHASE_TAGLINE}}</span>
+        <span>{{PHASE_DATE}}</span>
+        <span>{{PHASE_HOURS}}</span>
+        <span>{{PHASE_TOOL}}</span>
+      </div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <!-- AGENT: REPEAT 3–6 .moment-card blocks per phase. -->
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; {{SENTIMENT_LABEL}}</div>
+          <div class="moment-title">{{MOMENT_TITLE}}</div>
+          <div class="moment-desc">{{MOMENT_DESC}}</div>
+          <div class="moment-metric">{{METRIC_KIND}}: <span>{{METRIC_VALUE}}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-divider" style="margin-bottom: 80px;"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- KEY FINDINGS                            -->
+<!-- ═══════════════════════════════════════ -->
+<!--
+  AGENT: 4–9 finding cards. Each finding = an insight earned from the work,
+  with evidence and a "so what" that names why it matters. Tag classes:
+    .positive  ("Worked well")
+    .negative  ("Needs attention")
+    .neutral   ("Insight" / "Open question")
+
+  Findings differ from learnings: findings are about THIS project; learnings
+  are general principles to carry forward.
+
+  Don't pad to a round number. 4 sharp findings beat 8 weak ones.
+-->
+<div class="findings-section" id="s-findings">
+  <h2>Key findings</h2>
+  <p class="findings-subtitle">{{FINDINGS_SUBTITLE}}</p>
+
+  <div class="findings-wrap">
+    <div class="vline vline-1"></div>
+    <div class="vline vline-2"></div>
+    <div class="findings-grid">
+    <!-- AGENT: REPEAT one .finding-card per finding. -->
+    <div class="finding-card positive">
+      <div class="finding-number">{{NN}}</div>
+      <div class="finding-tag">{{TAG_LABEL}}</div>
+      <div class="finding-title">{{FINDING_TITLE}}</div>
+      <div class="finding-evidence">{{FINDING_EVIDENCE}}</div>
+      <div class="finding-so-what">So what: <span>{{SO_WHAT}}</span></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="section-divider" style="margin-bottom: 80px;"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- HONEST ASSESSMENT  (OPTIONAL but strongly recommended) -->
+<!-- ═══════════════════════════════════════ -->
+<!--
+  AGENT: Two columns. Left = the headline summary (what's true now). Right =
+  what's still missing / what's hard / what's ahead. This is the section
+  where the team is honest about gaps. Do not soften. If the project has
+  unsolved problems, name them.
+
+  Use <strong style="color: var(--text);"> on the 2–3 phrases you most want
+  the reader to remember.
+-->
+<div class="honest-section" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 20px;">
+  <div class="honest-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 48px;">
+    <div class="honest-left" style="padding-right: 48px;">
+      <div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); font-weight: 500; margin-bottom: 16px;">An honest look at the output</div>
+      <div style="font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px;">{{HONEST_HEADLINE}}</div>
+      <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.6;">
+        {{HONEST_LEFT_BODY}}
+      </div>
+    </div>
+    <div class="honest-right" style="padding-left: 48px; border-left: 1px solid var(--border);">
+      <!-- AGENT: 2–3 short paragraphs naming what's still hard, missing, or ahead. -->
+      <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+        {{HONEST_RIGHT_PARA_1}}
+      </div>
+      <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.6;">
+        {{HONEST_RIGHT_PARA_2}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- COLLABORATION MODEL  (OPTIONAL — drop if not a human/AI collaboration) -->
+<!-- ═══════════════════════════════════════ -->
+<!--
+  AGENT: Dark section. 3–6 cells (5 is typical) describing the workflow that
+  emerged on this project. Each cell = one step in the loop. Don't invent
+  steps. Describe what actually happened. The accent line under each cell
+  cites a concrete artifact ("3-pass reviews standard", "5 parallel agents")
+  that proves this step really happened.
+
+  If your collab-grid is N cells, change repeat(5, 1fr) below to repeat(N, 1fr).
+-->
+<div class="dark-section" id="s-collab">
+  <div class="section-inner">
+    <h2>{{COLLAB_HEADING}}</h2>
+    <p class="section-subtitle">{{COLLAB_SUBTITLE}}</p>
+
+    <div class="collab-grid" style="display: grid; grid-template-columns: repeat({{N_COLLAB_STEPS}}, 1fr); gap: 0;">
+      <!-- AGENT: REPEAT one .collab-cell per step. Last one needs class collab-cell--last. -->
+      <div class="collab-cell" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">{{STEP_NUMBER}}</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">{{STEP_NAME}}</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">{{STEP_DESC}}</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">{{STEP_PROOF}}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- LEARNINGS                               -->
+<!-- ═══════════════════════════════════════ -->
+<!--
+  AGENT: 5–9 numbered learning cards. Each = a general principle this project
+  taught the team that they'll carry forward. Different from findings: a
+  finding is "what this project showed"; a learning is "what we'll do
+  differently next time, anywhere."
+
+  Title is the lesson in 5–8 words. Body is 2–4 sentences explaining the
+  context that earned the lesson and why it generalizes.
+-->
+<div class="learnings" id="s-learnings">
+  <h2>{{LEARNINGS_HEADING}}</h2>
+  <div class="learnings-wrap">
+    <div class="vline vline-1"></div>
+    <div class="vline vline-2"></div>
+    <div class="learning-grid">
+    <!-- AGENT: REPEAT one .learning-card per learning. -->
+    <div class="learning-card">
+      <div class="learning-number">{{NN}}</div>
+      <div class="learning-title">{{LEARNING_TITLE}}</div>
+      <div class="learning-text">{{LEARNING_TEXT}}</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- FOOTER                                  -->
+<!-- ═══════════════════════════════════════ -->
+<!--
+  AGENT: One short paragraph on how this retro itself was produced (tools,
+  source material, time spent). Honesty here matters more than humility.
+-->
+<div class="footer-wrap">
+<div class="footer">
+  <div class="footer-note">
+    <strong>{{FOOTER_NOTE_LEAD}}</strong> {{FOOTER_NOTE_BODY}}
+  </div>
+  <div class="footer-bottom">
+    <div>{{RETRO_TITLE}}</div>
+    <div class="footer-meta">
+      <span>{{RETRO_DATE}}</span>
+      <span>{{PRIMARY_AUTHOR}}</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+// ── Journey chart: align SVG x=70 to content left margin ──
+function alignJourneyChart() {
+  const svgWrap = document.querySelector('.journey-svg-wrap');
+  if (!svgWrap) return;
+  const vw = window.innerWidth;
+  const hPad = vw <= 640 ? 20 : vw <= 1024 ? 32 : 40;
+  const contentLeft = vw >= 1200 ? (vw - 1200) / 2 + hPad : hPad;
+  const firstLinePx = 130 / 1860 * 1800;
+  const offset = contentLeft - firstLinePx;
+  if (offset >= 0) {
+    svgWrap.style.marginLeft = '0px';
+    svgWrap.style.paddingLeft = offset + 'px';
+  } else {
+    svgWrap.style.marginLeft = offset + 'px';
+    svgWrap.style.paddingLeft = '0px';
+  }
+  svgWrap.style.minWidth = (Math.max(0, offset) + 1800 + 80) + 'px';
+}
+alignJourneyChart();
+window.addEventListener('resize', alignJourneyChart);
+
+// ── Grid lines: rebuild hlines + update vline positions on resize ──
+function getCols(vw) {
+  if (vw <= 640)  return 1;
+  if (vw <= 1024) return 2;
+  return 3;
+}
+
+function buildGridLines() {
+  const vw = window.innerWidth;
+  const cols = getCols(vw);
+
+  document.querySelectorAll('.moments-wrap, .findings-wrap, .learnings-wrap').forEach(wrap => {
+    const grid = wrap.querySelector('.moments-grid, .findings-grid, .learning-grid');
+    if (!grid) return;
+
+    wrap.querySelectorAll('.hline').forEach(el => el.remove());
+
+    const vline1 = wrap.querySelector('.vline-1');
+    const vline2 = wrap.querySelector('.vline-2');
+    if (cols === 3) {
+      if (vline1) { vline1.style.left = '33.333%'; vline1.style.display = ''; }
+      if (vline2) { vline2.style.display = ''; }
+    } else if (cols === 2) {
+      if (vline1) { vline1.style.left = '50%'; vline1.style.display = ''; }
+      if (vline2) { vline2.style.display = 'none'; }
+    } else {
+      if (vline1) vline1.style.display = 'none';
+      if (vline2) vline2.style.display = 'none';
+    }
+
+    const cards = Array.from(grid.children);
+    const rows = Math.ceil(cards.length / cols);
+    for (let r = 1; r < rows; r++) {
+      const refCard = cards[r * cols];
+      if (!refCard) continue;
+      const hline = document.createElement('div');
+      hline.className = 'hline';
+      hline.style.top = refCard.offsetTop + 'px';
+      wrap.appendChild(hline);
+    }
+  });
+}
+buildGridLines();
+window.addEventListener('resize', buildGridLines);
+
+// ── Sticky TOC ──
+const tocBar = document.getElementById('tocBar');
+const tocSections = Array.from(document.querySelectorAll('.toc-item'))
+  .map(a => ({ id: a.getAttribute('href').slice(1), el: null }));
+tocSections.forEach(s => s.el = document.getElementById(s.id));
+const tocItems = document.querySelectorAll('.toc-item');
+const headerEl = document.querySelector('.header-wrap');
+
+function updateToc() {
+  if (!headerEl || !tocBar) return;
+  const scrollY = window.scrollY;
+  const headerBottom = headerEl.offsetTop + headerEl.offsetHeight;
+
+  if (scrollY > headerBottom - 60) {
+    tocBar.classList.add('visible');
+  } else {
+    tocBar.classList.remove('visible');
+  }
+
+  let current = '';
+  tocSections.forEach(s => {
+    if (s.el && s.el.getBoundingClientRect().top <= 60) current = s.id;
+  });
+  tocItems.forEach(item => {
+    item.classList.toggle('active', item.getAttribute('href') === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', updateToc, { passive: true });
+updateToc();
+</script>
+
+</body>
+</html>

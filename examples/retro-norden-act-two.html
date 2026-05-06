@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordén Motors: The Second Act</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --text: #1D1D1F;
+    --text-secondary: #6E6E73;
+    --accent: #0055FF;
+    --positive: #2D8A56;
+    --negative: #C44B3F;
+    --warning: #D4920B;
+    --border: #E5E5E5;
+    --dark-surface: #1D1D1F;
+    --dark-text: #FAFAF8;
+    --dark-secondary: #9A9A9A;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header-wrap {
+    background: #F1F0ED;
+    padding-bottom: 100px;
+  }
+  .header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 72px 40px 0;
+  }
+  .header .overline {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: clamp(48px, 7vw, 84px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+  .header-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    max-width: 680px;
+  }
+  .header-sub strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .header-meta {
+    margin-top: 16px;
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .header-meta span {
+    position: relative;
+  }
+  .header-meta span + span::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 2px;
+    bottom: 2px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  /* ── Overview ── */
+  .overview {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 64px;
+    margin-top: -60px;
+    position: relative;
+    z-index: 1;
+  }
+  .overview-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: start;
+    margin-bottom: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .overview-divider {
+    display: none;
+  }
+  .oh-col {
+    padding: 32px 36px;
+  }
+  .oh-col:last-child {
+    border-left: 1px solid var(--border);
+  }
+  .oh-col .oh-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .oh-big {
+    font-size: clamp(56px, 7vw, 80px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    margin-bottom: 4px;
+  }
+  .oh-big-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+  .oh-row {
+    display: flex;
+    gap: 28px;
+  }
+  .oh-stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .oh-stat-val {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .oh-stat-lbl {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 1px;
+  }
+
+  /* ── Roles ── */
+  .roles-row {
+    display: flex;
+    gap: 60px;
+  }
+  .roles-col {
+    flex: 1;
+  }
+  .roles-col h3 {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .roles-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rpill {
+    font-size: 12px;
+    padding: 4px 10px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .rpill.h { border-left: 2px solid var(--warning); }
+  .rpill.a { border-left: 2px solid var(--accent); }
+
+  /* ── Journey SVG ── */
+  .journey-section {
+    background: #F6F5F3;
+    padding: 72px 0 64px;
+    margin-bottom: 80px;
+  }
+  .journey-header {
+    max-width: 1200px;
+    margin: 0 auto 28px;
+    padding: 0 40px;
+  }
+  .journey-label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .journey-scroll-outer {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .journey-scroll-outer::-webkit-scrollbar {
+    display: none;
+  }
+  .journey-svg-wrap {
+    display: block;
+    box-sizing: border-box;
+  }
+  .journey-svg-wrap svg {
+    display: block;
+    width: 1800px;
+    height: 320px;
+  }
+  .journey-legend {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+  }
+  .journey-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 8px;
+    color: var(--text-secondary);
+  }
+  .journey-legend-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  /* ── Phase sections ── */
+  .phases {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    overflow: hidden;
+  }
+  .phase-section {
+    margin-bottom: 80px;
+  }
+  .phase-section:last-child { margin-bottom: 0; }
+
+  .section-divider {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .section-divider::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--border);
+    margin-left: -80px;
+    margin-right: -80px;
+  }
+  .phase-header {
+    margin-bottom: 28px;
+  }
+  .phase-header-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .phase-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .phase-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .phase-meta {
+    display: none;
+  }
+  .phase-meta-inline {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+  .phase-meta-inline span {
+    position: relative;
+  }
+  .phase-meta-inline span + span::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 2px;
+    bottom: 2px;
+    width: 1px;
+    background: var(--border);
+  }
+  .phase-tools {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
+    margin-top: 2px;
+  }
+  .phase-tools .tool-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    background: var(--bg);
+    margin-left: 4px;
+  }
+
+  .moments-wrap {
+    position: relative;
+    overflow: visible;
+  }
+  .moments-wrap .vline {
+    position: absolute;
+    top: -4px;
+    bottom: -16px;
+    width: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .moments-wrap .vline-1 { left: 33.333%; }
+  .moments-wrap .vline-2 { left: 66.666%; }
+  .moments-wrap .hline {
+    position: absolute;
+    left: -16px;
+    right: -16px;
+    height: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .moments-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .moment-card {
+    padding: 24px 20px;
+    position: relative;
+  }
+  .moment-card:nth-child(3n+1) { padding-left: 0; }
+  .moment-card:nth-child(3n) { padding-right: 0; }
+  @media (max-width: 1024px) {
+    .moments-grid { grid-template-columns: repeat(2, 1fr); }
+    .moments-wrap .vline-2 { display: none; }
+    .moments-wrap .vline-1 { left: 50%; }
+  }
+  .moment-card::before { display: none; }
+
+  .moment-sentiment {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding: 3px 8px;
+    font-weight: 500;
+  }
+  .moment-card.peak .moment-sentiment { color: var(--positive); background: #EDF7F0; }
+  .moment-card.valley .moment-sentiment { color: var(--negative); background: #FAEEEC; }
+  .moment-card.climb .moment-sentiment { color: var(--accent); background: #EDF2FF; }
+  .moment-card.steady .moment-sentiment { color: var(--text-secondary); background: #F3F3F2; }
+  .moment-card.placeholder .moment-sentiment { color: var(--warning); background: #FDF5E8; }
+
+  .moment-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .moment-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .moment-metric {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .moment-metric span {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .moment-tool-row {
+    margin-top: 10px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tool-pill {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    background: var(--bg);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+
+  /* ── Dark section (Collaboration) ── */
+  .dark-section {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    padding: 120px 0;
+    margin: 60px 0;
+  }
+  .dark-section .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .dark-section h2 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+  .dark-section .section-subtitle {
+    font-size: 16px;
+    color: var(--dark-secondary);
+    margin-bottom: 40px;
+    max-width: 640px;
+    line-height: 1.5;
+  }
+  .collab-cell {
+    background: var(--dark-surface);
+    border-right: 1px solid #333;
+  }
+  .collab-cell--last {
+    border-right: none;
+  }
+
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1px;
+    background: #333;
+  }
+  .insight-card {
+    background: var(--dark-surface);
+    padding: 28px;
+  }
+  .insight-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .insight-label.got-right { color: var(--positive); }
+  .insight-label.struggled { color: var(--negative); }
+  .insight-label.pattern { color: var(--accent); }
+  .insight-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .insight-text {
+    font-size: 14px;
+    color: var(--dark-secondary);
+    line-height: 1.5;
+  }
+  .insight-text em {
+    color: var(--dark-text);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* ── Learnings ── */
+  .learnings {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 40px 0;
+    overflow: hidden;
+  }
+  .learnings h2 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .learnings-wrap {
+    position: relative;
+    overflow: visible;
+  }
+  .learnings-wrap .vline {
+    position: absolute;
+    top: -4px;
+    bottom: -16px;
+    width: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .learnings-wrap .vline-1 { left: 33.333%; }
+  .learnings-wrap .vline-2 { left: 66.666%; }
+  .learnings-wrap .hline {
+    position: absolute;
+    left: -16px;
+    right: -16px;
+    height: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .learning-card {
+    padding: 24px 20px;
+  }
+  .learning-card:nth-child(3n+1) { padding-left: 0; }
+  .learning-card:nth-child(3n) { padding-right: 0; }
+  .learning-number {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .learning-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .learning-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    max-width: none;
+    margin: 0 0 80px;
+    padding: 0;
+  }
+  .tl-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-left: max(40px, calc((100vw - 1120px) / 2));
+    padding-top: 28px;
+    margin-top: -28px;
+  }
+  .tl-scroll::-webkit-scrollbar { display: none; }
+  .timeline h2 {
+    max-width: 1200px;
+    margin: 0 auto 28px;
+    padding: 0 40px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .tl-track {
+    display: inline-flex;
+    align-items: start;
+    position: relative;
+    padding-right: 40px;
+  }
+  /* 11 items × 124px = 1364px. Done = items 0–9 = 10 × 124px = 1240px */
+  .tl-track::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 1240px;
+    height: 2px;
+    background: var(--text);
+  }
+  .tl-track::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 1240px;
+    width: 124px;
+    height: 2px;
+    border-top: 2px dashed var(--border);
+  }
+  .tl-item {
+    padding-top: 22px;
+  }
+  .tl-item {
+    padding-right: 16px;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--text);
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+  .tl-item.done::before { background: var(--text); }
+  .tl-item.future::before {
+    background: var(--border);
+  }
+  .tl-item.future { opacity: 0.35; }
+
+  .tl-item.current {
+    position: relative;
+    margin-right: 20px;
+  }
+  .tl-item.current::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    right: -17px;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    z-index: 2;
+  }
+  .tl-marker-label {
+    position: absolute;
+    top: -16px;
+    right: -14px;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(50%);
+  }
+
+  .tl-item { flex: 0 0 124px; width: 124px; }
+
+  .tl-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .tl-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .tl-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .tl-meta strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── Key findings ── */
+  .findings-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    overflow: hidden;
+  }
+  .findings-section h2 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+  .findings-subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    max-width: 640px;
+    line-height: 1.5;
+  }
+  .findings-wrap {
+    position: relative;
+    overflow: visible;
+  }
+  .findings-wrap .vline {
+    position: absolute;
+    top: -4px;
+    bottom: -16px;
+    width: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .findings-wrap .vline-1 { left: 33.333%; }
+  .findings-wrap .vline-2 { left: 66.666%; }
+  .findings-wrap .hline {
+    position: absolute;
+    left: -16px;
+    right: -16px;
+    height: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .findings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .finding-card {
+    padding: 24px 20px;
+    position: relative;
+  }
+  .finding-card:nth-child(3n+1) { padding-left: 0; }
+  .finding-card:nth-child(3n) { padding-right: 0; }
+  .finding-card::before { display: none; }
+  .finding-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .finding-card.positive .finding-tag { color: var(--positive); background: #EDF7F0; }
+  .finding-card.negative .finding-tag { color: var(--negative); background: #FAEEEC; }
+  .finding-card.neutral .finding-tag { color: var(--accent); background: #EDF2FF; }
+  .finding-number {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .finding-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .finding-evidence {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .finding-so-what {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .finding-so-what span {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* ── Footer ── */
+  .footer-wrap {
+    background: #F1F0ED;
+    margin-top: 80px;
+  }
+  .footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 40px;
+  }
+  .footer-note {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+  .footer-note strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .footer-bottom .footer-meta {
+    display: flex;
+    gap: 16px;
+  }
+  .footer-bottom .footer-meta span {
+    position: relative;
+  }
+  .footer-bottom .footer-meta span + span::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 2px;
+    bottom: 2px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .header { padding: 48px 32px 0; }
+    .overview { padding: 0 32px 64px; }
+    .phases, .learnings, .findings-section, .honest-section { padding-left: 32px; padding-right: 32px; }
+    .dark-section .section-inner { padding: 0 32px; }
+    .journey-header { padding: 0 32px; }
+
+    .overview-hero { grid-template-columns: 1fr; }
+    .oh-col:last-child { border-left: none; border-top: 1px solid var(--border); }
+
+    .roles-row { gap: 40px; }
+
+    .moments-grid { grid-template-columns: repeat(2, 1fr); }
+    .findings-grid { grid-template-columns: repeat(2, 1fr); }
+    .learning-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .moment-card:nth-child(3n+1) { padding-left: 20px; }
+    .moment-card:nth-child(3n)   { padding-right: 20px; }
+    .moment-card:nth-child(2n+1) { padding-left: 0; }
+    .moment-card:nth-child(2n)   { padding-right: 0; }
+
+    .finding-card:nth-child(3n+1) { padding-left: 20px; }
+    .finding-card:nth-child(3n)   { padding-right: 20px; }
+    .finding-card:nth-child(2n+1) { padding-left: 0; }
+    .finding-card:nth-child(2n)   { padding-right: 0; }
+
+    .learning-card:nth-child(3n+1) { padding-left: 20px; }
+    .learning-card:nth-child(3n)   { padding-right: 20px; }
+    .learning-card:nth-child(2n+1) { padding-left: 0; }
+    .learning-card:nth-child(2n)   { padding-right: 0; }
+
+    .honest-grid { grid-template-columns: 1fr !important; }
+    .honest-left { padding-right: 0 !important; padding-bottom: 32px; }
+    .honest-right { padding-left: 0 !important; border-left: none !important; border-top: 1px solid var(--border); padding-top: 32px; }
+
+    .collab-grid { grid-template-columns: repeat(3, 1fr) !important; }
+    .collab-cell:nth-child(-n+3) { border-bottom: 1px solid #333; }
+    .collab-cell:nth-child(3) { border-right: none; }
+    .collab-cell--last { border-right: none; }
+    .insight-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+    .timeline h2 { padding-left: 32px; padding-right: 32px; }
+    .tl-scroll { padding-left: 32px; }
+    .tl-track { padding-right: 32px; }
+  }
+
+  @media (max-width: 640px) {
+    .header { padding: 40px 20px 0; }
+    .header-wrap { padding-bottom: 60px; }
+    .overview { padding: 0 20px 48px; margin-top: -40px; }
+    .phases, .learnings, .findings-section, .honest-section { padding-left: 20px; padding-right: 20px; }
+    .timeline h2 { padding-left: 20px; padding-right: 20px; }
+    .tl-scroll { padding-left: 20px; }
+    .tl-track { padding-right: 20px; }
+    .dark-section .section-inner { padding: 0 20px; }
+    .dark-section { padding: 80px 0; margin: 40px 0; }
+    .journey-header { padding: 0 20px; }
+    .footer { padding: 40px 20px; }
+
+    .header-meta { flex-wrap: wrap; gap: 10px; }
+
+    .oh-col { padding: 24px 20px; }
+    .oh-row { gap: 16px; flex-wrap: wrap; }
+    .oh-stat-val { font-size: 18px; }
+
+    .roles-row { flex-direction: column; gap: 28px; }
+
+    .moments-grid { grid-template-columns: 1fr; }
+    .findings-grid { grid-template-columns: 1fr; }
+    .learning-grid { grid-template-columns: 1fr; }
+    .insight-grid { grid-template-columns: 1fr; }
+
+    .moment-card:nth-child(n)  { padding-left: 0; padding-right: 0; }
+    .finding-card:nth-child(n) { padding-left: 0; padding-right: 0; }
+    .learning-card:nth-child(n) { padding-left: 0; padding-right: 0; }
+
+    .collab-grid { grid-template-columns: 1fr !important; }
+    .collab-cell { border-right: none; border-bottom: 1px solid #333; }
+    .collab-cell--last { border-bottom: none; }
+    .collab-cell:nth-child(-n+3) { border-bottom: 1px solid #333; }
+    .collab-cell:nth-child(3) { border-right: none; border-bottom: 1px solid #333; }
+
+    .honest-left { padding-right: 0 !important; padding-bottom: 24px; }
+    .honest-right { padding-left: 0 !important; padding-top: 24px; }
+
+    .phase-section { margin-bottom: 56px; }
+    .phase-number { font-size: 36px; }
+
+    .section-divider { margin-bottom: 48px !important; }
+
+    .tl-scroll { margin-left: -20px; margin-right: -20px; padding-left: 20px; }
+    .tl-track { padding-right: 20px; }
+
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+
+  /* ── Sticky TOC bar ── */
+  .toc-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(250, 250, 248, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-100%);
+    transition: transform 200ms ease-out;
+  }
+  .toc-bar.visible { transform: translateY(0); }
+  .toc-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 44px;
+  }
+  .toc-item {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 0 16px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 120ms ease, border-color 120ms ease;
+    text-decoration: none;
+  }
+  .toc-item:first-child { padding-left: 0; }
+  .toc-item:hover { color: var(--text); }
+  .toc-item.active { color: var(--text); border-bottom-color: var(--text); }
+  @media (max-width: 640px) {
+    .toc-inner {
+      max-width: none;
+      margin: 0;
+      padding: 0 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex-wrap: nowrap;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-item { padding: 0 14px; font-size: 11px; flex-shrink: 0; }
+    .toc-item:first-child { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky TOC -->
+<nav class="toc-bar" id="tocBar">
+  <div class="toc-inner">
+    <a class="toc-item" href="#s-timeline">Timeline</a>
+    <a class="toc-item" href="#s-phases">How it unfolded</a>
+    <a class="toc-item" href="#s-findings">Key findings</a>
+    <a class="toc-item" href="#s-collab">Collaboration model</a>
+    <a class="toc-item" href="#s-learnings">Learnings</a>
+  </div>
+</nav>
+
+<div class="header-wrap">
+<div class="header">
+  <div class="overline">Nordén Motors ECL Prototype</div>
+  <h1>Building with AI:<br>the second act</h1>
+  <p class="header-sub" style="margin-bottom: 16px;">The <a href="retro-norden-act-one.html" style="color: var(--accent); text-decoration: none; font-weight: 600;">first retrospective</a> ended with 93 pages deployed and a line that felt honest at the time: <strong>"Everything so far is the stage. The performance hasn't started."</strong> The agent layer, dealer portal, and backoffice were still ideas in a spec document.</p>
+  <p class="header-sub" style="margin-bottom: 16px;">This retrospective covers what happened next. In four days and roughly 14 hours of work, the prototype grew from a consumer website into a three-application ecosystem: an AI agent with 14 intents and 4 operating modes, a dealer portal with context-rich lead management, and a fully interactive admin backoffice with live session monitoring and a workflow graph visualizer. Then came the design excellence sweeps that pushed every surface toward production quality.</p>
+  <p class="header-sub">The foundation is now in place. What comes next is the harder, more interesting work: building a distinctive agentic experience, adding real depth to the dealer and admin verticals, and pushing past "competent" into territory that makes people stop and look twice.</p>
+  <div class="header-meta">
+    <span>Mar 26, 2026</span>
+    <span>joao.valente</span>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- OVERVIEW -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="overview">
+
+  <div class="overview-hero">
+    <div class="oh-col">
+      <div class="oh-label">Where it stands now</div>
+      <div class="oh-big">122</div>
+      <div class="oh-big-label">pages across 3 applications, all foundation phases complete</div>
+      <div class="oh-row">
+        <div class="oh-stat"><span class="oh-stat-val">306</span><span class="oh-stat-lbl">source files</span></div>
+        <div class="oh-stat"><span class="oh-stat-val">~41.7k</span><span class="oh-stat-lbl">lines of code</span></div>
+        <div class="oh-stat"><span class="oh-stat-val">55</span><span class="oh-stat-lbl">commits</span></div>
+      </div>
+    </div>
+    <div class="overview-divider"></div>
+    <div class="oh-col">
+      <div class="oh-label">What the second act added</div>
+      <div class="oh-big" style="color: var(--accent);">~14h</div>
+      <div class="oh-big-label">4 days of build (Mar 23–26), 3 new application domains</div>
+      <div class="oh-row">
+        <div class="oh-stat"><span class="oh-stat-val" style="color: var(--accent);">29</span><span class="oh-stat-lbl">new pages (93→122)</span></div>
+        <div class="oh-stat"><span class="oh-stat-val" style="color: var(--accent);">~17.6k</span><span class="oh-stat-lbl">new lines of code</span></div>
+        <div class="oh-stat"><span class="oh-stat-val" style="color: var(--accent);">17</span><span class="oh-stat-lbl">new commits</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roles -->
+  <div class="roles-row">
+    <div class="roles-col">
+      <h3>Human role (second act)</h3>
+      <div class="roles-pills">
+        <span class="rpill h">Agent UX direction</span>
+        <span class="rpill h">Design excellence steering</span>
+        <span class="rpill h">Dashboard vision</span>
+        <span class="rpill h">Audit-plan-dispatch-review</span>
+        <span class="rpill h">Honest self-assessment</span>
+        <span class="rpill h">Workflow map feedback</span>
+        <span class="rpill h">Header/nav direction</span>
+        <span class="rpill h">WCAG compliance push</span>
+      </div>
+    </div>
+    <div class="roles-col">
+      <h3>AI role (second act)</h3>
+      <div class="roles-pills">
+        <span class="rpill a">14 agent intents</span>
+        <span class="rpill a">42 mock response variants</span>
+        <span class="rpill a">BroadcastChannel session monitor</span>
+        <span class="rpill a">SVG workflow map (45 nodes)</span>
+        <span class="rpill a">6-layer admin design sweep</span>
+        <span class="rpill a">5-layer dealer sweep</span>
+        <span class="rpill a">Header/nav overhaul</span>
+        <span class="rpill a">~140 new source files</span>
+        <span class="rpill a">7 tech debt items resolved</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider" style="margin-bottom: 80px;"></div>
+
+<!-- Timeline -->
+<div class="timeline" id="s-timeline">
+  <h2>Timeline</h2>
+  <div class="tl-scroll">
+  <div class="tl-track">
+    <div class="tl-item done">
+      <div class="tl-name">00 · Ideation</div>
+      <div class="tl-desc">Brand, design, data</div>
+      <div class="tl-meta"><strong>Mar 17</strong> · 3h</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">01 · Scaffold</div>
+      <div class="tl-desc">.context/, CLAUDE.md</div>
+      <div class="tl-meta"><strong>Mar 17</strong></div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">02 · Core</div>
+      <div class="tl-desc">13 routes, design system</div>
+      <div class="tl-meta"><strong>Mar 17</strong> · ~5h</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">03 · Configurator</div>
+      <div class="tl-desc">9 steps, finance, PDF</div>
+      <div class="tl-meta"><strong>Mar 18</strong> · ~6.5h</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">04 · Ownership</div>
+      <div class="tl-desc">Auth, 10 pages, fleet</div>
+      <div class="tl-meta"><strong>Mar 19</strong> · ~2h</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">05 · Deploy</div>
+      <div class="tl-desc">Docker, App Runner</div>
+      <div class="tl-meta"><strong>Mar 19</strong></div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">06 · Agent</div>
+      <div class="tl-desc">14 intents, 4 modes</div>
+      <div class="tl-meta"><strong>Mar 23</strong> · ~6h</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">07 · Dealer portal</div>
+      <div class="tl-desc">Leads, context bundles</div>
+      <div class="tl-meta"><strong>Mar 23</strong> · ~2h</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">08 · Backoffice</div>
+      <div class="tl-desc">Editors, sessions, graph</div>
+      <div class="tl-meta"><strong>Mar 23–24</strong> · ~3h</div>
+    </div>
+    <div class="tl-item done current">
+      <span class="tl-marker-label">Foundation complete</span>
+      <div class="tl-name">09 · Design sweeps</div>
+      <div class="tl-desc">Admin, dealer, header</div>
+      <div class="tl-meta"><strong>Mar 24–25</strong> · ~3h</div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-name">Next</div>
+      <div class="tl-desc">Depth, distinctiveness</div>
+      <div class="tl-meta">Ahead</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- JOURNEY CURVE -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="journey-section">
+  <div class="journey-header">
+    <div class="journey-label">Confidence and momentum over time</div>
+    <div class="journey-legend" style="opacity: 0.5; margin-top: 8px;">
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #2D8A56;"></div> Breakthrough</div>
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #C44B3F;"></div> Setback</div>
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #1D1D1F;"></div> Checkpoint</div>
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #0055FF;"></div> Current</div>
+    </div>
+  </div>
+<div class="journey-scroll-outer">
+  <div class="journey-svg-wrap">
+    <svg viewBox="-60 -20 1860 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMid meet">
+      <!-- Vertical grid lines — phase boundaries -->
+      <line x1="70" y1="-20" x2="70" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="270" y1="-20" x2="270" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="320" y1="-20" x2="320" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="470" y1="-20" x2="470" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="620" y1="-20" x2="620" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="730" y1="-20" x2="730" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="900" y1="-20" x2="900" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="1060" y1="-20" x2="1060" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="1240" y1="-20" x2="1240" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="1440" y1="-20" x2="1440" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+
+      <!-- Horizontal reference lines -->
+      <line x1="-60" y1="60" x2="1800" y2="60" stroke="#E5E5E5" stroke-width="0.5" stroke-dasharray="2,6"/>
+      <line x1="-60" y1="120" x2="1800" y2="120" stroke="#E5E5E5" stroke-width="0.5" stroke-dasharray="2,6"/>
+
+      <!-- Baseline -->
+      <line x1="-60" y1="180" x2="1800" y2="180" stroke="#D9D7D4" stroke-width="1"/>
+
+      <!-- Phase labels below baseline -->
+      <text x="70" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">00 IDEATION</text>
+      <text x="70" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 17</text>
+      <text x="270" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">01</text>
+      <text x="320" y="290" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">02 CORE</text>
+      <text x="320" y="305" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 17</text>
+      <text x="470" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">03 CONFIG</text>
+      <text x="470" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 18</text>
+      <text x="620" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">04 OWN</text>
+      <text x="620" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 19</text>
+      <text x="730" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">05 DEPLOY</text>
+      <text x="730" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 19</text>
+      <text x="900" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">06 AGENT</text>
+      <text x="900" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 23</text>
+      <text x="1060" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">07 DEALER</text>
+      <text x="1060" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 23</text>
+      <text x="1240" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">08 ADMIN</text>
+      <text x="1240" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 23–24</text>
+      <text x="1440" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">09 SWEEPS</text>
+      <text x="1440" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 24–25</text>
+
+      <!-- Main curve — first half (compressed proportionally) -->
+      <path d="M70,180
+        C85,180 95,210 105,205
+        C115,200 135,78 155,78
+        C165,78 172,120 178,120
+        C188,120 210,95 225,95
+        C235,95 242,72 248,68
+        C258,62 265,54 275,50
+        C285,46 295,44 305,44
+        C320,44 332,48 340,48
+        C350,48 356,44 362,44
+        C372,44 380,40 388,40
+        C408,40 430,80 458,110
+        C478,140 500,180 518,180
+        C536,180 565,90 600,65
+        C615,55 625,58 632,58
+        C645,58 655,58 668,58
+        C685,58 698,46 708,42
+        C724,35 738,28 750,24
+        C762,22 772,20 780,20"
+        fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Main curve — second half (new, from Deploy onward) -->
+      <path d="M780,20
+        C800,18 830,14 860,22
+        C880,28 900,32 920,28
+        C945,18 960,95 990,120
+        C1010,140 1030,80 1060,55
+        C1080,40 1100,35 1120,32
+        C1145,26 1180,30 1210,28
+        C1240,24 1270,18 1310,15
+        C1340,12 1370,16 1400,14
+        C1430,12 1460,10 1490,8
+        C1510,6 1540,10 1560,8
+        C1580,6 1600,5 1620,5"
+        fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Forward-looking dashed extension -->
+      <path d="M1620,5 C1660,4 1700,6 1750,10"
+        fill="none" stroke="#BBBAB8" stroke-width="1.5" stroke-dasharray="6,6" stroke-linecap="round"/>
+      <text x="1760" y="14" font-size="9" fill="#BBBAB8" font-family="Inter, sans-serif" font-style="italic">?</text>
+
+      <!-- ── First-half inflection points (kept from retro 1) ── -->
+
+      <!-- "Lacks depth" -->
+      <circle cx="105" cy="205" r="5" fill="#C44B3F"/>
+      <text x="105" y="225" font-size="9.5" fill="#C44B3F" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">"Lacks depth"</text>
+
+      <!-- Nordén born -->
+      <circle cx="155" cy="78" r="5" fill="#2D8A56"/>
+      <text x="155" y="68" font-size="9.5" fill="#2D8A56" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Nordén born</text>
+
+      <!-- Spec complete -->
+      <circle cx="275" cy="50" r="5" fill="#1D1D1F"/>
+      <text x="275" y="40" font-size="9.5" fill="#1D1D1F" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Spec complete</text>
+
+      <!-- Visual overhaul -->
+      <circle cx="388" cy="40" r="5" fill="#2D8A56"/>
+      <text x="388" y="30" font-size="9.5" fill="#2D8A56" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Visual overhaul</text>
+
+      <!-- 6 bugs found -->
+      <circle cx="518" cy="180" r="5" fill="#C44B3F"/>
+      <line x1="518" y1="187" x2="518" y2="210" stroke="#C44B3F" stroke-width="0.75" stroke-dasharray="2,3"/>
+      <text x="518" y="222" font-size="9.5" fill="#C44B3F" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">6 bugs found</text>
+
+      <!-- 93 pages -->
+      <circle cx="708" cy="42" r="5" fill="#2D8A56"/>
+      <text x="708" y="32" font-size="9.5" fill="#2D8A56" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">93 pages</text>
+
+      <!-- Deployed — now a checkpoint, no longer the endpoint -->
+      <circle cx="780" cy="20" r="5" fill="#1D1D1F"/>
+      <text x="780" y="10" font-size="9.5" fill="#1D1D1F" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Deployed</text>
+
+      <!-- ── Second-half inflection points (NEW) ── -->
+
+      <!-- Agent layer built -->
+      <circle cx="920" cy="28" r="5" fill="#2D8A56"/>
+      <text x="920" y="18" font-size="9.5" fill="#2D8A56" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Agent layer</text>
+
+      <!-- Agent UI rework -->
+      <circle cx="990" cy="120" r="5" fill="#C44B3F"/>
+      <line x1="990" y1="127" x2="990" y2="148" stroke="#C44B3F" stroke-width="0.75" stroke-dasharray="2,3"/>
+      <text x="990" y="160" font-size="9.5" fill="#C44B3F" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">UI rework</text>
+
+      <!-- Dealer portal -->
+      <circle cx="1060" cy="55" r="3" fill="#2D8A56" opacity="0.5"/>
+      <text x="1060" y="45" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Dealer portal</text>
+
+      <!-- Backoffice live -->
+      <circle cx="1210" cy="28" r="5" fill="#2D8A56"/>
+      <text x="1210" y="48" font-size="9.5" fill="#2D8A56" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Backoffice live</text>
+
+      <!-- BroadcastChannel -->
+      <circle cx="1310" cy="15" r="3" fill="#0055FF" opacity="0.5"/>
+      <line x1="1310" y1="20" x2="1310" y2="38" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="1310" y="48" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">BroadcastChannel</text>
+
+      <!-- Command center -->
+      <circle cx="1400" cy="14" r="3" fill="#2D8A56" opacity="0.5"/>
+      <text x="1400" y="4" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Command center</text>
+
+      <!-- Header overhaul -->
+      <circle cx="1490" cy="8" r="3" fill="#2D8A56" opacity="0.5"/>
+      <line x1="1490" y1="13" x2="1490" y2="30" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="1490" y="40" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Header overhaul</text>
+
+      <!-- Foundation complete -->
+      <circle cx="1620" cy="5" r="6" fill="#0055FF"/>
+      <text x="1620" y="-8" font-size="9.5" fill="#0055FF" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Foundation complete</text>
+
+      <!-- First-half secondary moments (smaller, lighter) -->
+      <circle cx="178" cy="120" r="3" fill="#C44B3F" opacity="0.5"/>
+      <text x="178" y="138" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Visual rejected</text>
+
+      <circle cx="248" cy="68" r="3" fill="#0055FF" opacity="0.5"/>
+      <line x1="248" y1="63" x2="240" y2="42" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="237" y="36" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="end">Slot system</text>
+
+      <circle cx="340" cy="48" r="3" fill="#2D8A56" opacity="0.5"/>
+      <text x="340" y="38" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">13 routes</text>
+
+      <circle cx="362" cy="44" r="3" fill="#2D8A56" opacity="0.5"/>
+      <line x1="362" y1="49" x2="362" y2="65" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="362" y="75" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Photography</text>
+
+      <circle cx="458" cy="110" r="3" fill="#D4920B" opacity="0.5"/>
+      <line x1="458" y1="105" x2="458" y2="82" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="458" y="76" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Design drift</text>
+
+      <circle cx="600" cy="65" r="3" fill="#2D8A56" opacity="0.5"/>
+      <text x="600" y="55" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">65 pages</text>
+
+      <!-- Second-half secondary moments -->
+      <circle cx="1120" cy="32" r="3" fill="#1D1D1F" opacity="0.4"/>
+      <text x="1120" y="52" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">42 responses</text>
+
+      <circle cx="1560" cy="8" r="3" fill="#2D8A56" opacity="0.5"/>
+      <text x="1560" y="28" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Workflow UX</text>
+
+    </svg>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PHASE DETAILS -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="phases" id="s-phases">
+
+  <div style="margin-bottom: 64px;">
+    <h2 style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px;">How the second act unfolded</h2>
+    <p style="font-size: 16px; color: var(--text-secondary); max-width: 640px; line-height: 1.5;">From deployed website to three-application ecosystem. The agent layer that proves the thesis, the dealer portal that bridges AI and commerce, the admin backoffice that makes it governable, and the design sweeps that pushed it all toward production quality.</p>
+  </div>
+
+  <!-- Phase 06: Agent Integration -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">06</span>
+        <span class="phase-title">Agent integration</span>
+      </div>
+      <div class="phase-meta-inline"><span>14 intents, 4 modes, content orchestration</span><span>Mar 23</span><span>~6h</span><span>Claude Code</span></div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; Thesis proven</div>
+          <div class="moment-title">14 intents, 42 mock responses, content orchestration engine</div>
+          <div class="moment-desc">The architectural heart of the entire project. Keyword-based intent classification with page-context boosting. Three agent tiers (Sonnet 4 for primary, Opus 4 for complex, Haiku 4.5 for quick). The content orchestration engine — slot resolver, rules engine with 10 operators across 5 context dimensions — validated the architecture pivot from Phase 00: "content can't be hardcoded." ~55 new files, ~8,000 lines.</div>
+          <div class="moment-metric">Impact: <span>The concept defined in ideation now runs as working code</span></div>
+        </div>
+        <div class="moment-card climb">
+          <div class="moment-sentiment">&#8599; Strategic</div>
+          <div class="moment-title">Mock LLM adapter: no API keys required</div>
+          <div class="moment-desc">A deliberate decision, not a shortcut. The mock adapter returns deterministic canned responses per intent with simulated typing delay. The factory auto-selects mock when environment variables are missing. Real Anthropic and OpenAI adapters activate when keys are present. This made the prototype demonstrable, shareable, and testable without credentials or cost.</div>
+          <div class="moment-metric">Decision: <span>Anyone can run it. No external dependencies for the demo.</span></div>
+        </div>
+        <div class="moment-card climb">
+          <div class="moment-sentiment">&#8599; Depth</div>
+          <div class="moment-title">4 guided flows + 2 autonomous actions + handoff</div>
+          <div class="moment-desc">Model recommendation, payment estimation, trade-in appraisal, fleet consultation as guided flows. Inventory search and appointment booking as autonomous actions. Dealer handoff protocol with structured context bundles (NM-XXXX-NNNNNN reference codes). Each flow demonstrates a different mode of the ECL concept.</div>
+          <div class="moment-metric">Coverage: <span>Every ECL mode has working examples</span></div>
+        </div>
+        <div class="moment-card valley">
+          <div class="moment-sentiment">&#8595; Valley</div>
+          <div class="moment-title">Agent UI needed a 5-phase dramatic improvement</div>
+          <div class="moment-desc">The initial agent UI — floating bar, sidebar, bubble — was structurally correct but felt disconnected from the site. It required a 5-phase rework: streaming simulation with word-group chunking, markdown rendering, mobile bottom sheet at 85dvh, NordenMark SVG branding, contextual cards with slide-in animation. Then a full audit caught 6 more critical issues (screen reader, click-outside, keyboard, debounce, viewport units, CSS variables).</div>
+          <div class="moment-metric">Lesson: <span>Structural code ≠ great UX. Interactive polish needs human steering.</span></div>
+        </div>
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; Validation</div>
+          <div class="moment-title">The architecture pivot from Phase 00 paid off</div>
+          <div class="moment-desc">The slot-based page composition system designed during ideation proved correct. Pages declare named slots. Each slot has a default block and conditional variants. The resolver evaluates context signals and selects the highest-priority match. The agent participates through content overrides pushed to the orchestration store. Exactly as theorized, seven days earlier.</div>
+          <div class="moment-metric">Payoff: <span>Front-loaded architectural thinking = zero rework on the content layer</span></div>
+        </div>
+        <div class="moment-card steady">
+          <div class="moment-sentiment">&#8594; Systematic</div>
+          <div class="moment-title">42 response variants cover the demo surface</div>
+          <div class="moment-desc">Each intent has multiple response variants covering different personas, contexts, and conversation states. Per-page agent configuration (placeholder text, suggestion chips, boosted intents) makes every page feel contextually aware without a live LLM. Enough fidelity to demonstrate the concept in stakeholder meetings.</div>
+          <div class="moment-metric">Output: <span>14 intents × 3 response tiers = full demo coverage</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 07: Dealer Portal -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">07</span>
+        <span class="phase-title">Dealer portal</span>
+      </div>
+      <div class="phase-meta-inline"><span>Lead management, ECL context bundles, inventory</span><span>Mar 23</span><span>~2h</span><span>Claude Code</span></div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; Bridge</div>
+          <div class="moment-title">ECL Context Bundles: where AI meets commerce</div>
+          <div class="moment-desc">The dealer sees not just a lead, but a structured 6-section context bundle: vehicle configuration, conversation summary, browsing journey, trade-in details, financing preferences, and eligible incentives. This is the bridge between the consumer AI experience and the dealer's workflow. The agent doesn't just help the customer; it prepares the dealer to close.</div>
+          <div class="moment-metric">Sections: <span>6 structured context sections per lead</span></div>
+        </div>
+        <div class="moment-card climb">
+          <div class="moment-sentiment">&#8599; Complete</div>
+          <div class="moment-title">Inventory CRUD + performance metrics, 3-pass review</div>
+          <div class="moment-desc">Full inventory management with create, read, update, delete. Performance dashboard using Recharts (leads by source, conversion funnel, territory performance). The build used the project-orchestrator lifecycle with 5 parallel sub-agents and a 3-pass review that caught 50 issues before merge. ~30 new files, ~3,000 lines.</div>
+          <div class="moment-metric">Quality: <span>3-pass review caught 50 issues. Zero made it to main.</span></div>
+        </div>
+        <div class="moment-card steady">
+          <div class="moment-sentiment">&#8594; Deliberate</div>
+          <div class="moment-title">Three separate auth stores: zero cross-contamination</div>
+          <div class="moment-desc">Consumer, dealer, and admin each have their own Zustand auth store with separate persist keys, user types, and login flows. The decision to keep them independent rather than unified was deliberate: different security models, different session lifecycles, different UX patterns. 4 consumer personas, 6 dealer staff, 3 admin roles — no shared state between them.</div>
+          <div class="moment-metric">Architecture: <span>Separate stores = separate concerns, clean boundaries</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 08: Backoffice -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">08</span>
+        <span class="phase-title">Backoffice</span>
+      </div>
+      <div class="phase-meta-inline"><span>Admin foundation + interactive enrichment</span><span>Mar 23–24</span><span>~3h</span><span>Claude Code</span></div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <div class="moment-card climb">
+          <div class="moment-sentiment">&#8599; Compound returns</div>
+          <div class="moment-title">14 admin routes scaffolded in one session</div>
+          <div class="moment-desc">By this point, the .context/ system had accumulated enough knowledge — patterns, conventions, component architecture — that the AI could scaffold the entire admin shell in a single session with minimal steering. Types, stores, mock data, layout, auth, 14 section pages. The memory infrastructure investment from Phase 01 paid its biggest dividend here.</div>
+          <div class="moment-metric">Payoff: <span>Context accumulation made the fastest phase also the most complex</span></div>
+        </div>
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; Peak</div>
+          <div class="moment-title">Interactive config editors brought the admin to life</div>
+          <div class="moment-desc">Intent configuration with a client-side test panel. Provider and agent tier editing. Governance rules with escalation sliders and guardrail CRUD. Segment definitions with a reusable condition builder. Orchestration rules with live evaluation preview. A 7×14 knowledge matrix. Each editor is functional CRUD, not static display. The AdminModal remount pattern (returns null when closed, inner component mounts fresh) solved all stale-state issues.</div>
+          <div class="moment-metric">Editors: <span>6 interactive config editors, all with working CRUD</span></div>
+        </div>
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; Creative</div>
+          <div class="moment-title">Live session monitor: BroadcastChannel, not WebSocket</div>
+          <div class="moment-desc">The admin needed to watch live user sessions from a separate browser tab. Options: WebSocket server, localStorage polling, or BroadcastChannel API. The constraint — no server infrastructure — drove a creative solution. BroadcastChannel enables same-origin, zero-latency, tab-to-tab communication. The site tab broadcasts typed events; the admin tab listens and assembles a live session view with 13 UI components: timeline, emotional state bar, context inspector, profile markers.</div>
+          <div class="moment-metric">Constraint: <span>No server → BroadcastChannel → better solution</span></div>
+        </div>
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; Visualization</div>
+          <div class="moment-title">SVG workflow map: 45 nodes, 100 edges, hand-crafted</div>
+          <div class="moment-desc">A static layered SVG layout visualizing the entire orchestration pipeline: knowledge sources and segments feed into intents, which route to agents and modes, which serve pages. No D3, no React Flow, no external graph library — pure React + SVG. A barycenter layout algorithm minimizes edge crossings. Later received a 5-improvement UX overhaul: search with auto-pan, zoom controls, edge readability, clickable detail panel connections.</div>
+          <div class="moment-metric">Decision: <span>No graph library → hand-crafted SVG → deterministic "architecture diagram" aesthetic</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 09: Design Excellence Sweeps -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">09</span>
+        <span class="phase-title">Design excellence</span>
+      </div>
+      <div class="phase-meta-inline"><span>Admin, dealer portal, header, workflow, carousel</span><span>Mar 24–25</span><span>~3h</span><span>Claude Code</span></div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; Transformation</div>
+          <div class="moment-title">Admin dashboard redesigned as command center</div>
+          <div class="moment-desc">6-layer implementation: tokens (WCAG AA contrast fix #9A9A9A→#737373, semantic surface tokens), components (modal animation, touch targets), pages (dashboard from inventory counts to signal cards + activity feed + attention panel), shell (skip-to-content, scroll shadow, nav accent dots), motion (5 keyframes: fadeIn, slideUp, scaleIn, shimmer + stagger classes, all reduced-motion safe). 50 files changed, 696 insertions, 310 deletions.</div>
+          <div class="moment-metric">Scope: <span>6 layers, 50 files, one coherent quality pass</span></div>
+        </div>
+        <div class="moment-card climb">
+          <div class="moment-sentiment">&#8599; Systematic</div>
+          <div class="moment-title">Dealer portal: 5-layer polish, from functional to professional</div>
+          <div class="moment-desc">Foundation (Badge variants, AdminToast, WCAG fix), typography (32px page titles, zero off-scale sizes), interactive states (InventoryForm migrated to AdminModal, toast feedback, keyboard nav, 44px touch targets), visual hierarchy (dashboard "Needs attention" section, AdminEmptyState), polish (entrance animations, stagger). ~23 files changed, build clean.</div>
+          <div class="moment-metric">Method: <span>Same multi-layer approach, applied to a different application</span></div>
+        </div>
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; Impact</div>
+          <div class="moment-title">Header/nav: the single biggest perceived-quality lift</div>
+          <div class="moment-desc">7 enhancements that transformed the site's first impression: transparent header on homepage with scroll-aware solid transition, mega-menu with column stagger animation, active route indicator (2px brand underline), vehicles featured column with E4 image, mobile nav with CSS grid accordion, scroll progress bar at viewport top, auth area overhaul with animated dropdown. 10 files. This single change elevated the entire site.</div>
+          <div class="moment-metric">Insight: <span>Navigation quality is a proxy for overall quality in user perception</span></div>
+        </div>
+        <div class="moment-card climb">
+          <div class="moment-sentiment">&#8599; Refinement</div>
+          <div class="moment-title">Workflow map UX + featured carousel refresh</div>
+          <div class="moment-desc">Workflow map received 5 improvements: barycenter layout algorithm (iterative 2-pass sweep to minimize edge crossings), search with auto-pan and animated pulse glow, zoom controls toolbar, edge readability (55% opacity, hover labels, animated flow), clickable detail panel connections with neighborhood filter. Featured carousel got alpha-channel PNGs, harmonized stage colors, and ground shadows.</div>
+          <div class="moment-metric">Quality: <span>Every surface received a dedicated polish pass</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-divider" style="margin-bottom: 80px;"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- KEY FINDINGS -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="findings-section" id="s-findings">
+  <h2>Key findings</h2>
+  <p class="findings-subtitle">What the second act revealed about building AI-powered applications at velocity, and where the limits are.</p>
+
+  <div class="findings-wrap">
+    <div class="vline vline-1"></div>
+    <div class="vline vline-2"></div>
+    <div class="findings-grid">
+    <div class="finding-card positive">
+      <div class="finding-number">01</div>
+      <div class="finding-tag">Worked well</div>
+      <div class="finding-title">The audit → plan → dispatch → review cycle works</div>
+      <div class="finding-evidence">This workflow emerged organically in Phase 5 and held through every subsequent phase. Audit the current state, create a detailed multi-layer plan, dispatch parallel agents, review until the quality bar is met. It produced consistent results across fundamentally different domains: agent backend, dealer CRUD, admin config editors, design sweeps.</div>
+      <div class="finding-so-what">So what: <span>The process is the product. A repeatable workflow matters more than any single output.</span></div>
+    </div>
+    <div class="finding-card positive">
+      <div class="finding-number">02</div>
+      <div class="finding-tag">Worked well</div>
+      <div class="finding-title">Constraints produce the best architectural decisions</div>
+      <div class="finding-evidence">No WebSocket server? BroadcastChannel API — simpler, zero-latency, no infrastructure. No LLM API keys? Keyword-based classification with 42 mock responses — demonstrable without credentials. No graph library? Hand-crafted SVG with barycenter layout — deterministic, instant, no dependency. Every constraint led to a cleaner solution.</div>
+      <div class="finding-so-what">So what: <span>Treat constraints as design inputs, not obstacles to remove.</span></div>
+    </div>
+    <div class="finding-card positive">
+      <div class="finding-number">03</div>
+      <div class="finding-tag">Worked well</div>
+      <div class="finding-title">Context accumulation delivers compound returns</div>
+      <div class="finding-evidence">The backoffice — the most complex application (14 routes, 6 config editors, live monitoring, workflow visualization) — was also the fastest to scaffold. By Phase 08, the .context/ system had accumulated enough patterns and conventions that the AI needed minimal steering per feature. The first 93 pages took ~12 hours. The next 29 pages plus three new applications took ~14 more.</div>
+      <div class="finding-so-what">So what: <span>Front-load the memory system. The investment compounds over time.</span></div>
+    </div>
+    <div class="finding-card negative">
+      <div class="finding-number">04</div>
+      <div class="finding-tag">Needs attention</div>
+      <div class="finding-title">Structural code is not the same as great UX</div>
+      <div class="finding-evidence">The agent UI was structurally correct on the first pass — bar, sidebar, bubble, all the right states. But it felt disconnected, mechanical, not part of the brand. It needed a 5-phase dramatic improvement (streaming, markdown, animations, mobile sheet, branding), then a 6-issue audit. The AI builds the skeleton; the human must direct the soul.</div>
+      <div class="finding-so-what">So what: <span>Interactive UX polish is where human steering time concentrates. Plan for it.</span></div>
+    </div>
+    <div class="finding-card negative">
+      <div class="finding-number">05</div>
+      <div class="finding-tag">Needs attention</div>
+      <div class="finding-title">Visual distinctiveness remains the hardest gap</div>
+      <div class="finding-evidence">The design sweeps proved the AI can execute sophisticated multi-layer polish when given clear direction: 50 files, 6 layers, WCAG compliance, motion language. But the AI never initiated a sweep. Every quality push came from the human. Coding agents have a bias toward text-heavy, functional interfaces. Combined with the human's own visual design limitations, achieving "wow" moments remains the frontier.</div>
+      <div class="finding-so-what">So what: <span>The ceiling is a combination of human taste and AI execution. Both need to grow.</span></div>
+    </div>
+    <div class="finding-card neutral">
+      <div class="finding-number">06</div>
+      <div class="finding-tag">Insight</div>
+      <div class="finding-title">The self-updating context system proved itself</div>
+      <div class="finding-evidence">9 context files, auto-update rules after every change, archiving when files approach 150 lines. Across 10 days, multiple sessions, and multiple AI tools, the system maintained coherent project knowledge. Decisions made on March 17 were still correctly referenced on March 26. The investment in structured memory paid off exactly as hypothesized.</div>
+      <div class="finding-so-what">So what: <span>AI memory isn't magic — it's structured data, maintained by discipline.</span></div>
+    </div>
+    <div class="finding-card neutral">
+      <div class="finding-number">07</div>
+      <div class="finding-tag">Insight</div>
+      <div class="finding-title">Design excellence is a separate phase, not a side effect</div>
+      <div class="finding-evidence">Build phases produced functional code. Design sweeps produced polished experiences. These are fundamentally different activities with different success criteria. The admin sweep (50 files) and dealer sweep (23 files) each required their own audit, plan, and execution cycle. Quality doesn't emerge from velocity — it requires deliberate, systematic attention.</div>
+      <div class="finding-so-what">So what: <span>Budget for quality as a distinct phase. Don't expect it to happen during the build.</span></div>
+    </div>
+    <div class="finding-card neutral">
+      <div class="finding-number">08</div>
+      <div class="finding-tag">Open question</div>
+      <div class="finding-title">Where is the ceiling for AI-generated "wow"?</div>
+      <div class="finding-evidence">The header/nav overhaul was the closest thing to a "wow" moment, and it was heavily human-directed. The workflow map is impressive but functional, not beautiful. The admin dashboard is well-organized but reads as "competent system" not "this makes me want to use it." Is this a prompting gap? A tooling gap? A taste gap? Or something more fundamental?</div>
+      <div class="finding-so-what">So what: <span>The next phase will test this directly: can we push past competent into distinctive?</span></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="section-divider" style="margin-bottom: 80px;"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- HONEST ASSESSMENT -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="honest-section" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 20px;">
+  <div class="honest-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 48px;">
+    <div class="honest-left" style="padding-right: 48px;">
+      <div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); font-weight: 500; margin-bottom: 16px;">An honest look at the output</div>
+      <div style="font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px;">The foundation works.<br>Now the hard part.</div>
+      <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.6;">
+        122 pages across three applications. A content orchestration engine. An AI agent with 14 intents. A dealer portal with context bundles. A fully interactive admin backoffice. It broadly works, and it keeps proving to be a good foundation to continue building on.
+      </div>
+    </div>
+    <div class="honest-right" style="padding-left: 48px; border-left: 1px solid var(--border);">
+      <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+        The self-updating context system works. The audit → plan → dispatch → review process works and is repeatable. Depth can be added when wanted — the architecture invites it rather than resisting it. <strong style="color: var(--text);">The nitty gritty takes the most time</strong>, as expected. Structural code is fast; distinctiveness is slow.
+      </div>
+      <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+        The visual and UI polish gap is real. It is a combination of both the human's limitations as a visual designer and a bias in coding agents toward creating interfaces heavy on text and function. <strong style="color: var(--text);">Not yet "wow."</strong> The architecture invites continued iteration, but achieving distinctive agentic experiences, deep dealer value, and real domain knowledge is the next frontier.
+      </div>
+      <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.6;">
+        The project is transitioning from <strong style="color: var(--text);">"can we build the foundation?"</strong> (yes) to <strong style="color: var(--text);">"can we make it distinctive and deep?"</strong> That is the work ahead.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- COLLABORATION MODEL (dark section) -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="dark-section" id="s-collab">
+  <div class="section-inner">
+    <h2>The workflow that emerged</h2>
+    <p class="section-subtitle">The first retro documented a 5-step collaboration model (brainstorm → scaffold → build → audit → ship). The second act refined it into something more deliberate.</p>
+
+    <div class="collab-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;">
+      <div class="collab-cell" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">1</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">Audit</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">Review current state. Score across dimensions. Identify gaps, inconsistencies, and opportunities.</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">Design audits scored 8/10</div>
+      </div>
+      <div class="collab-cell" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">2</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">Plan</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">Detailed multi-layer plan with task graph. Dependencies mapped. Quality criteria defined upfront.</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">6-layer admin plan</div>
+      </div>
+      <div class="collab-cell" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">3</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">Dispatch</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">Parallel agents in isolated worktrees. File-path disjointness. Layer-by-layer execution.</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">Up to 5 parallel agents</div>
+      </div>
+      <div class="collab-cell" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">4</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">Review</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">Multi-pass review until quality bar met. Type errors, lint, visual consistency, accessibility.</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">3-pass reviews standard</div>
+      </div>
+      <div class="collab-cell collab-cell--last" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">5</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">Sweep</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">Dedicated design excellence phase. Multi-layer polish as a distinct workflow, not an afterthought.</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">116 design fixes applied</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- LEARNINGS -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="learnings" id="s-learnings">
+  <h2>What the second act taught us</h2>
+  <div class="learnings-wrap">
+    <div class="vline vline-1"></div>
+    <div class="vline vline-2"></div>
+    <div class="learning-grid">
+    <div class="learning-card">
+      <div class="learning-number">01</div>
+      <div class="learning-title">The nitty gritty is where the time goes</div>
+      <div class="learning-text">Structural code is fast. The agent backend — 14 intents, 3 tiers, 4 modes, content orchestration — was built in one session. The agent UI needed 5 phases of rework and a 6-issue audit. Design sweeps touched 50+ files across multiple days. The foundation is quick; the polish is where human time concentrates. Plan accordingly.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">02</div>
+      <div class="learning-title">Work within constraints, not around them</div>
+      <div class="learning-text">No WebSocket server led to BroadcastChannel API. No LLM keys led to keyword classification with 42 mock responses. No graph library led to a hand-crafted SVG workflow map with barycenter layout. The best architectural decisions came from treating constraints as design inputs. The temptation to add infrastructure should be resisted until the constraint genuinely blocks progress.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">03</div>
+      <div class="learning-title">The context system compounds — invest early, reap late</div>
+      <div class="learning-text">The .context/ system, CLAUDE.md, auto-update rules, and decision logs felt like overhead on day one. By the backoffice phase, they were the reason 14 admin routes could be scaffolded in a single session. Decisions from March 17 were still correctly referenced on March 26. This isn't magic — it's structured data, maintained by discipline.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">04</div>
+      <div class="learning-title">Design excellence is a phase, not a checkbox</div>
+      <div class="learning-text">Build phases produce functional code. Design sweeps produce polished experiences. These are fundamentally different activities. The admin sweep (6 layers, 50 files) and dealer sweep (5 layers, 23 files) each required their own audit, plan, and execution cycle. Don't expect quality to emerge from velocity. Budget for it as a distinct phase with its own time and attention.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">05</div>
+      <div class="learning-title">Agent UX ≠ structural code</div>
+      <div class="learning-text">The AI built a structurally correct agent UI on the first pass. But "structurally correct" and "feels like part of the brand" are different things. Streaming simulation, contextual animations, mobile-specific layouts, branded SVG marks — all required human steering. For interactive experiences that need to feel alive, plan for multiple refinement passes.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">06</div>
+      <div class="learning-title">The audit → plan → dispatch → review loop is the workflow</div>
+      <div class="learning-text">This cycle emerged organically in Phase 5 and held through every subsequent phase. It works because each step serves a distinct purpose: audit discovers what needs attention, planning prevents wasted effort, dispatch maximizes throughput, review catches what parallel execution misses. It's not prescriptive — it's what naturally worked. Trust the loop.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">07</div>
+      <div class="learning-title">Visual distinctiveness is the frontier</div>
+      <div class="learning-text">The gap between "competent" and "distinctive" is the hardest to close. Coding agents produce text-heavy, functional interfaces. Human visual design limitations add to the constraint. The header/nav overhaul showed it's possible with enough direction, but the question remains: is this a prompting gap, a tooling gap, a taste gap, or something more fundamental? The next phase will test this directly.</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="footer-wrap">
+<div class="footer">
+  <div class="footer-note">
+    <strong>A note on how this was built.</strong> This retrospective was produced in a few minutes using Claude Code, drawing on the same .context/ system that powered the build itself. The structured memory — decision logs, progress tracking, failed-approaches documentation — meant the raw material for reflection already existed. The first retrospective took ~4 hours to compose. This one took a fraction of that, because the system, the patterns, and the first retro were already in place. That's the compound returns in action.
+  </div>
+  <div class="footer-bottom">
+    <div>Building with AI: the second act</div>
+    <div class="footer-meta">
+      <span>Mar 26, 2026</span>
+      <span>joao.valente</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+// ── Journey chart: align SVG x=70 to content left margin ──
+function alignJourneyChart() {
+  const svgWrap = document.querySelector('.journey-svg-wrap');
+  if (!svgWrap) return;
+  const vw = window.innerWidth;
+  const hPad = vw <= 640 ? 20 : vw <= 1024 ? 32 : 40;
+  const contentLeft = vw >= 1200 ? (vw - 1200) / 2 + hPad : hPad;
+  // SVG is 1800px wide, viewBox "-60 -20 1860 320"
+  // x=70 sits at (130/1860)*1800 = 125.8px from the SVG's left edge
+  const firstLinePx = 130 / 1860 * 1800;
+  const offset = contentLeft - firstLinePx;
+  if (offset >= 0) {
+    svgWrap.style.marginLeft = '0px';
+    svgWrap.style.paddingLeft = offset + 'px';
+  } else {
+    svgWrap.style.marginLeft = offset + 'px';
+    svgWrap.style.paddingLeft = '0px';
+  }
+  svgWrap.style.minWidth = (Math.max(0, offset) + 1800 + 80) + 'px';
+}
+
+alignJourneyChart();
+window.addEventListener('resize', alignJourneyChart);
+
+// ── Grid lines: rebuild hlines + update vline positions on resize ──
+function getCols(vw) {
+  if (vw <= 640)  return 1;
+  if (vw <= 1024) return 2;
+  return 3;
+}
+
+function buildGridLines() {
+  const vw = window.innerWidth;
+  const cols = getCols(vw);
+
+  document.querySelectorAll('.moments-wrap, .findings-wrap, .learnings-wrap').forEach(wrap => {
+    const grid = wrap.querySelector('.moments-grid, .findings-grid, .learning-grid');
+    if (!grid) return;
+
+    wrap.querySelectorAll('.hline').forEach(el => el.remove());
+
+    const vline1 = wrap.querySelector('.vline-1');
+    const vline2 = wrap.querySelector('.vline-2');
+    if (cols === 3) {
+      if (vline1) { vline1.style.left = '33.333%'; vline1.style.display = ''; }
+      if (vline2) { vline2.style.display = ''; }
+    } else if (cols === 2) {
+      if (vline1) { vline1.style.left = '50%'; vline1.style.display = ''; }
+      if (vline2) { vline2.style.display = 'none'; }
+    } else {
+      if (vline1) vline1.style.display = 'none';
+      if (vline2) vline2.style.display = 'none';
+    }
+
+    const cards = Array.from(grid.children);
+    const rows = Math.ceil(cards.length / cols);
+    for (let r = 1; r < rows; r++) {
+      const refCard = cards[r * cols];
+      if (!refCard) continue;
+      const hline = document.createElement('div');
+      hline.className = 'hline';
+      hline.style.top = refCard.offsetTop + 'px';
+      wrap.appendChild(hline);
+    }
+  });
+}
+
+buildGridLines();
+window.addEventListener('resize', buildGridLines);
+
+// ── Sticky TOC ──
+const tocBar = document.getElementById('tocBar');
+const tocSections = [
+  { id: 's-timeline', el: null },
+  { id: 's-phases', el: null },
+  { id: 's-findings', el: null },
+  { id: 's-collab', el: null },
+  { id: 's-learnings', el: null },
+];
+tocSections.forEach(s => s.el = document.getElementById(s.id));
+const tocItems = document.querySelectorAll('.toc-item');
+const headerEl = document.querySelector('.header-wrap');
+
+function updateToc() {
+  const scrollY = window.scrollY;
+  const headerBottom = headerEl.offsetTop + headerEl.offsetHeight;
+
+  if (scrollY > headerBottom - 60) {
+    tocBar.classList.add('visible');
+  } else {
+    tocBar.classList.remove('visible');
+  }
+
+  let current = '';
+  tocSections.forEach(s => {
+    if (s.el && s.el.getBoundingClientRect().top <= 60) current = s.id;
+  });
+  tocItems.forEach(item => {
+    item.classList.toggle('active', item.getAttribute('href') === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', updateToc, { passive: true });
+updateToc();
+</script>
+
+</body>
+</html>

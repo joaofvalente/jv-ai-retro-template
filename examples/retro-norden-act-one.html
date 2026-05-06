@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordén Motors: Project Journey</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --text: #1D1D1F;
+    --text-secondary: #6E6E73;
+    --accent: #0055FF;
+    --positive: #2D8A56;
+    --negative: #C44B3F;
+    --warning: #D4920B;
+    --border: #E5E5E5;
+    --dark-surface: #1D1D1F;
+    --dark-text: #FAFAF8;
+    --dark-secondary: #9A9A9A;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header-wrap {
+    background: #F1F0ED;
+    padding-bottom: 100px;
+  }
+  .header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 72px 40px 0;
+  }
+  .header .overline {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: clamp(48px, 7vw, 84px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+  .header-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    max-width: 680px;
+  }
+  .header-sub strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .header-meta {
+    margin-top: 16px;
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .header-meta span {
+    position: relative;
+  }
+  .header-meta span + span::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 2px;
+    bottom: 2px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  /* ── Overview ── */
+  .overview {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 64px;
+    margin-top: -60px;
+    position: relative;
+    z-index: 1;
+  }
+  .overview-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: start;
+    margin-bottom: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .overview-divider {
+    display: none;
+  }
+  .oh-col {
+    padding: 32px 36px;
+  }
+  .oh-col:last-child {
+    border-left: 1px solid var(--border);
+  }
+  .oh-col .oh-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .oh-big {
+    font-size: clamp(56px, 7vw, 80px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    margin-bottom: 4px;
+  }
+  .oh-big-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+  .oh-row {
+    display: flex;
+    gap: 28px;
+  }
+  .oh-stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .oh-stat-val {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .oh-stat-lbl {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 1px;
+  }
+
+  /* ── Roles ── */
+  .roles-row {
+    display: flex;
+    gap: 60px;
+  }
+  .roles-col {
+    flex: 1;
+  }
+  .roles-col h3 {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .roles-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rpill {
+    font-size: 12px;
+    padding: 4px 10px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .rpill.h { border-left: 2px solid var(--warning); }
+  .rpill.a { border-left: 2px solid var(--accent); }
+
+  /* ── Journey SVG ── */
+  .journey-section {
+    background: #F6F5F3;
+    padding: 72px 0 64px;
+    margin-bottom: 80px;
+  }
+  .journey-header {
+    max-width: 1200px;
+    margin: 0 auto 28px;
+    padding: 0 40px;
+  }
+  .journey-label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  /* Scrollable container — first vertical line optically aligns to content margin */
+  .journey-scroll-outer {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .journey-scroll-outer::-webkit-scrollbar {
+    display: none;
+  }
+  .journey-svg-wrap {
+    /* JS sets padding-left and min-width */
+    display: block;
+    box-sizing: border-box;
+  }
+  .journey-svg-wrap svg {
+    display: block;
+    /* Fixed pixel size — never scales */
+    width: 1260px;
+    height: 320px;
+  }
+  .journey-legend {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+  }
+  .journey-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 8px;
+    color: var(--text-secondary);
+  }
+  .journey-legend-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  /* ── Phase sections ── */
+  .phases {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    overflow: hidden;
+  }
+  .phase-section {
+    margin-bottom: 80px;
+  }
+  .phase-section:last-child { margin-bottom: 0; }
+
+  /* Section dividers — between major page sections */
+  .section-divider {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .section-divider::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--border);
+    margin-left: -80px;
+    margin-right: -80px;
+  }
+  .phase-header {
+    margin-bottom: 28px;
+  }
+  .phase-header-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .phase-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .phase-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .phase-meta {
+    display: none;
+  }
+  .phase-meta-inline {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+  .phase-meta-inline span {
+    position: relative;
+  }
+  .phase-meta-inline span + span::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 2px;
+    bottom: 2px;
+    width: 1px;
+    background: var(--border);
+  }
+  .phase-tools {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
+    margin-top: 2px;
+  }
+  .phase-tools .tool-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    background: var(--bg);
+    margin-left: 4px;
+  }
+
+  .moments-wrap {
+    position: relative;
+    overflow: visible;
+  }
+  /* Vertical inner grid lines — extend 16px above and below */
+  .moments-wrap .vline {
+    position: absolute;
+    top: -4px;
+    bottom: -16px;
+    width: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .moments-wrap .vline-1 { left: 33.333%; }
+  .moments-wrap .vline-2 { left: 66.666%; }
+  /* Horizontal inner grid lines — extend 16px left and right */
+  .moments-wrap .hline {
+    position: absolute;
+    left: -16px;
+    right: -16px;
+    height: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .moments-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .moment-card {
+    padding: 24px 20px;
+    position: relative;
+  }
+  .moment-card:nth-child(3n+1) { padding-left: 0; }
+  .moment-card:nth-child(3n) { padding-right: 0; }
+  @media (max-width: 1024px) {
+    .moments-grid { grid-template-columns: repeat(2, 1fr); }
+    .moments-wrap .vline-2 { display: none; }
+    .moments-wrap .vline-1 { left: 50%; }
+  }
+  /* Color accent — top bar instead of left bar for open grid */
+  .moment-card::before { display: none; }
+
+  .moment-sentiment {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding: 3px 8px;
+    font-weight: 500;
+  }
+  .moment-card.peak .moment-sentiment { color: var(--positive); background: #EDF7F0; }
+  .moment-card.valley .moment-sentiment { color: var(--negative); background: #FAEEEC; }
+  .moment-card.climb .moment-sentiment { color: var(--accent); background: #EDF2FF; }
+  .moment-card.steady .moment-sentiment { color: var(--text-secondary); background: #F3F3F2; }
+  .moment-card.placeholder .moment-sentiment { color: var(--warning); background: #FDF5E8; }
+
+  .moment-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .moment-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .moment-metric {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .moment-metric span {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .moment-tool-row {
+    margin-top: 10px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tool-pill {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    background: var(--bg);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+
+  /* ── Placeholder banner ── */
+  .placeholder-banner {
+    border: 2px dashed var(--warning);
+    background: #FDF8EE;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .placeholder-banner .icon { font-size: 20px; }
+  .placeholder-banner .text {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .placeholder-banner .text strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── Dark section (AI Collaboration) ── */
+  .dark-section {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    padding: 120px 0;
+    margin: 60px 0;
+  }
+  .dark-section .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .dark-section h2 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+  .dark-section .section-subtitle {
+    font-size: 16px;
+    color: var(--dark-secondary);
+    margin-bottom: 40px;
+    max-width: 640px;
+    line-height: 1.5;
+  }
+  /* Collab grid: border-based dividers, no background trick */
+  .collab-cell {
+    background: var(--dark-surface);
+    border-right: 1px solid #333;
+  }
+  .collab-cell--last {
+    border-right: none;
+  }
+
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1px;
+    background: #333;
+  }
+  .insight-card {
+    background: var(--dark-surface);
+    padding: 28px;
+  }
+  .insight-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .insight-label.got-right { color: var(--positive); }
+  .insight-label.struggled { color: var(--negative); }
+  .insight-label.pattern { color: var(--accent); }
+  .insight-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .insight-text {
+    font-size: 14px;
+    color: var(--dark-secondary);
+    line-height: 1.5;
+  }
+  .insight-text em {
+    color: var(--dark-text);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* ── Learnings ── */
+  .learnings {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 40px 0;
+    overflow: hidden;
+  }
+  .learnings h2 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .learnings-wrap {
+    position: relative;
+    overflow: visible;
+  }
+  .learnings-wrap .vline {
+    position: absolute;
+    top: -4px;
+    bottom: -16px;
+    width: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .learnings-wrap .vline-1 { left: 33.333%; }
+  .learnings-wrap .vline-2 { left: 66.666%; }
+  .learnings-wrap .hline {
+    position: absolute;
+    left: -16px;
+    right: -16px;
+    height: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .learning-card {
+    padding: 24px 20px;
+  }
+  .learning-card:nth-child(3n+1) { padding-left: 0; }
+  .learning-card:nth-child(3n) { padding-right: 0; }
+  .learning-number {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .learning-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .learning-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 40px;
+  }
+  .tl-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    /* Negative margins to bleed past the .timeline padding */
+    margin-left: -40px;
+    margin-right: -40px;
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-top: 28px;
+    margin-top: -28px;
+  }
+  .tl-scroll::-webkit-scrollbar { display: none; }
+  .timeline h2 {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .tl-track {
+    display: flex;
+    align-items: start;
+    position: relative;
+  }
+  /* Two-tone rail: solid for done, dashed for future */
+  /* 9 items × 124px = 1116px. Done = items 0–5 = 6 × 124px = 744px */
+  .tl-track::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 744px;
+    height: 2px;
+    background: var(--text);
+  }
+  .tl-track::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 744px;
+    width: 372px;
+    height: 2px;
+    border-top: 2px dashed var(--border);
+  }
+  .tl-item {
+    padding-top: 22px;
+  }
+  .tl-item {
+    padding-right: 16px;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--text);
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+  .tl-item.done::before { background: var(--text); }
+  .tl-item.future::before {
+    background: var(--border);
+  }
+  .tl-item.future { opacity: 0.35; }
+
+  /* "You are here" marker — sits after the current item */
+  .tl-item.current {
+    position: relative;
+    margin-right: 20px;
+  }
+  .tl-item.current::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    right: -17px;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    z-index: 2;
+  }
+  .tl-marker-label {
+    position: absolute;
+    top: -16px;
+    right: -14px;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(50%);
+  }
+
+  /* Fixed 124px per item × 9 = 1116px — fits within 1200px content max-width */
+  .tl-item { flex: 0 0 124px; width: 124px; }
+
+  .tl-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .tl-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .tl-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .tl-meta strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── Key findings ── */
+  .findings-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    overflow: hidden;
+  }
+  .findings-section h2 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+  .findings-subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    max-width: 640px;
+    line-height: 1.5;
+  }
+  .findings-wrap {
+    position: relative;
+    overflow: visible;
+  }
+  .findings-wrap .vline {
+    position: absolute;
+    top: -4px;
+    bottom: -16px;
+    width: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .findings-wrap .vline-1 { left: 33.333%; }
+  .findings-wrap .vline-2 { left: 66.666%; }
+  .findings-wrap .hline {
+    position: absolute;
+    left: -16px;
+    right: -16px;
+    height: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
+  .findings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .finding-card {
+    padding: 24px 20px;
+    position: relative;
+  }
+  .finding-card:nth-child(3n+1) { padding-left: 0; }
+  .finding-card:nth-child(3n) { padding-right: 0; }
+  .finding-card::before { display: none; }
+  .finding-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .finding-card.positive .finding-tag { color: var(--positive); background: #EDF7F0; }
+  .finding-card.negative .finding-tag { color: var(--negative); background: #FAEEEC; }
+  .finding-card.neutral .finding-tag { color: var(--accent); background: #EDF2FF; }
+  .finding-number {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .finding-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .finding-evidence {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .finding-so-what {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .finding-so-what span {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* ── Footer ── */
+  .footer-wrap {
+    background: #F1F0ED;
+    margin-top: 80px;
+  }
+  .footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 40px;
+  }
+  .footer-note {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 680px;
+    margin-bottom: 32px;
+  }
+  .footer-note strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .footer-bottom .footer-meta {
+    display: flex;
+    gap: 16px;
+  }
+  .footer-bottom .footer-meta span {
+    position: relative;
+  }
+  .footer-bottom .footer-meta span + span::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 2px;
+    bottom: 2px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  /* ── Responsive ── */
+  /* ── Breakpoint: Tablet (≤1024px) ── */
+  @media (max-width: 1024px) {
+    /* Reduce outer padding */
+    .header { padding: 48px 32px 0; }
+    .overview { padding: 0 32px 64px; }
+    .phases, .learnings, .findings-section, .timeline, .honest-section { padding-left: 32px; padding-right: 32px; }
+    .dark-section .section-inner { padding: 0 32px; }
+    .journey-header { padding: 0 32px; }
+
+    /* Overview hero: stack at tablet */
+    .overview-hero { grid-template-columns: 1fr; }
+    .oh-col:last-child { border-left: none; border-top: 1px solid var(--border); }
+
+    /* Roles */
+    .roles-row { gap: 40px; }
+
+    /* Moments/findings/learnings: 2 columns at tablet */
+    .moments-grid { grid-template-columns: repeat(2, 1fr); }
+    .findings-grid { grid-template-columns: repeat(2, 1fr); }
+    .learning-grid { grid-template-columns: repeat(2, 1fr); }
+
+    /* nth-child padding resets for 2-col */
+    .moment-card:nth-child(3n+1) { padding-left: 20px; }
+    .moment-card:nth-child(3n)   { padding-right: 20px; }
+    .moment-card:nth-child(2n+1) { padding-left: 0; }
+    .moment-card:nth-child(2n)   { padding-right: 0; }
+
+    .finding-card:nth-child(3n+1) { padding-left: 20px; }
+    .finding-card:nth-child(3n)   { padding-right: 20px; }
+    .finding-card:nth-child(2n+1) { padding-left: 0; }
+    .finding-card:nth-child(2n)   { padding-right: 0; }
+
+    .learning-card:nth-child(3n+1) { padding-left: 20px; }
+    .learning-card:nth-child(3n)   { padding-right: 20px; }
+    .learning-card:nth-child(2n+1) { padding-left: 0; }
+    .learning-card:nth-child(2n)   { padding-right: 0; }
+
+    /* Honest assessment: stack */
+    .honest-grid { grid-template-columns: 1fr !important; }
+    .honest-left { padding-right: 0 !important; padding-bottom: 32px; }
+    .honest-right { padding-left: 0 !important; border-left: none !important; border-top: 1px solid var(--border); padding-top: 32px; }
+
+    /* Dark section collab: 5→3 at tablet */
+    .collab-grid { grid-template-columns: repeat(3, 1fr) !important; }
+    /* At 3-col: items 1-3 are row 1 (need bottom border), item 3 and 5 have no right border */
+    .collab-cell:nth-child(-n+3) { border-bottom: 1px solid #333; }
+    .collab-cell:nth-child(3) { border-right: none; }
+    .collab-cell--last { border-right: none; }
+    .insight-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+    /* Timeline scroll: adjust bleed to match 32px padding */
+    .tl-scroll { margin-left: -32px; margin-right: -32px; padding-left: 32px; padding-right: 32px; }
+  }
+
+  /* ── Breakpoint: Mobile (≤640px) ── */
+  @media (max-width: 640px) {
+    /* Padding */
+    .header { padding: 40px 20px 0; }
+    .header-wrap { padding-bottom: 60px; }
+    .overview { padding: 0 20px 48px; margin-top: -40px; }
+    .phases, .learnings, .findings-section, .timeline, .honest-section { padding-left: 20px; padding-right: 20px; }
+    .dark-section .section-inner { padding: 0 20px; }
+    .dark-section { padding: 80px 0; margin: 40px 0; }
+    .journey-header { padding: 0 20px; }
+    .footer { padding: 40px 20px; }
+
+    /* Header */
+    .header-meta { flex-wrap: wrap; gap: 10px; }
+
+    /* Overview */
+    .oh-col { padding: 24px 20px; }
+    .oh-row { gap: 16px; flex-wrap: wrap; }
+    .oh-stat-val { font-size: 18px; }
+
+    /* Roles: stack */
+    .roles-row { flex-direction: column; gap: 28px; }
+
+    /* Grids: single column */
+    .moments-grid { grid-template-columns: 1fr; }
+    .findings-grid { grid-template-columns: 1fr; }
+    .learning-grid { grid-template-columns: 1fr; }
+    .insight-grid { grid-template-columns: 1fr; }
+
+    /* nth-child padding reset for 1-col: all cards full-bleed */
+    .moment-card:nth-child(n)  { padding-left: 0; padding-right: 0; }
+    .finding-card:nth-child(n) { padding-left: 0; padding-right: 0; }
+    .learning-card:nth-child(n) { padding-left: 0; padding-right: 0; }
+
+    /* Dark section collab: stack to 1 col */
+    .collab-grid { grid-template-columns: 1fr !important; }
+    .collab-cell { border-right: none; border-bottom: 1px solid #333; }
+    .collab-cell--last { border-bottom: none; }
+    /* Reset tablet nth-child bottom borders so they don't double-apply */
+    .collab-cell:nth-child(-n+3) { border-bottom: 1px solid #333; }
+    .collab-cell:nth-child(3) { border-right: none; border-bottom: 1px solid #333; }
+
+    /* Honest assessment */
+    .honest-left { padding-right: 0 !important; padding-bottom: 24px; }
+    .honest-right { padding-left: 0 !important; padding-top: 24px; }
+
+
+    /* Phase sections */
+    .phase-section { margin-bottom: 56px; }
+    .phase-number { font-size: 36px; }
+
+    /* Section spacing */
+    .section-divider { margin-bottom: 48px !important; }
+
+    /* Timeline scroll: adjust bleed to match 20px padding */
+    .tl-scroll { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+
+    /* Footer */
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+  /* ── Sticky TOC bar ── */
+  .toc-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(250, 250, 248, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-100%);
+    transition: transform 200ms ease-out;
+  }
+  .toc-bar.visible { transform: translateY(0); }
+  .toc-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 44px;
+  }
+  .toc-item {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 0 16px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 120ms ease, border-color 120ms ease;
+    text-decoration: none;
+  }
+  .toc-item:first-child { padding-left: 0; }
+  .toc-item:hover { color: var(--text); }
+  .toc-item.active { color: var(--text); border-bottom-color: var(--text); }
+  @media (max-width: 640px) {
+    .toc-inner {
+      max-width: none;
+      margin: 0;
+      padding: 0 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex-wrap: nowrap;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-item { padding: 0 14px; font-size: 11px; flex-shrink: 0; }
+    .toc-item:first-child { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky TOC -->
+<nav class="toc-bar" id="tocBar">
+  <div class="toc-inner">
+    <a class="toc-item" href="#s-timeline">Timeline</a>
+    <a class="toc-item" href="#s-phases">How it unfolded</a>
+    <a class="toc-item" href="#s-findings">Key findings</a>
+    <a class="toc-item" href="#s-collab">Collaboration model</a>
+    <a class="toc-item" href="#s-learnings">Learnings</a>
+  </div>
+</nav>
+
+<div class="header-wrap">
+<div class="header">
+  <div class="overline">Nordén Motors Prototype</div>
+  <h1>Building with AI:<br>a mid-project retrospective</h1>
+  <p class="header-sub" style="margin-bottom: 16px;">We are building an AI orchestration layer that sits on top of existing digital systems and adapts content, guidance, and handoffs in real time based on context. <strong>Nordén Motors</strong> is a prototype we are building to prove the concept, using automotive as the test domain for its fragmented, dealer-dependent structure, which gives the concept enough real-world complexity to work against.</p>
+  <p class="header-sub">This is a mid-project retrospective. At the halfway point, enough has happened to be worth reflecting on honestly and sharing with peers: the decisions that held, the assumptions that broke, and the patterns that emerged. It is also an experiment in itself, testing how well the memory system put in place during the build can be used to extract structured insights and turn them into something easy to share. We are sharing it while the context is still fresh, before the second half makes everything look inevitable.</p>
+  <div class="header-meta">
+    <span>Mar 19, 2026</span>
+    <span>joao.valente</span>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- OVERVIEW: numbers, roles, timeline -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="overview">
+
+  <!-- Two-column hero stats -->
+  <div class="overview-hero">
+    <div class="oh-col">
+      <div class="oh-label">What was built</div>
+      <div class="oh-big">93</div>
+      <div class="oh-big-label">pages deployed across 3 of 6 phases</div>
+      <div class="oh-row">
+        <div class="oh-stat"><span class="oh-stat-val">65+</span><span class="oh-stat-lbl">components</span></div>
+        <div class="oh-stat"><span class="oh-stat-val">~24k</span><span class="oh-stat-lbl">lines of code</span></div>
+        <div class="oh-stat"><span class="oh-stat-val">10</span><span class="oh-stat-lbl">pushbacks shaped it</span></div>
+      </div>
+    </div>
+    <div class="overview-divider"></div>
+    <div class="oh-col">
+      <div class="oh-label">How the work was split</div>
+      <div class="oh-big" style="color: var(--accent);">~12h</div>
+      <div class="oh-big-label">3h ideation (Claude Chat) + 9h build (Code + Cursor)</div>
+      <div class="oh-row">
+        <div class="oh-stat"><span class="oh-stat-val" style="color: var(--accent);">~5M+</span><span class="oh-stat-lbl">est. tokens</span></div>
+        <div class="oh-stat"><span class="oh-stat-val" style="color: var(--accent);">15</span><span class="oh-stat-lbl">parallel agents (peak)</span></div>
+        <div class="oh-stat"><span class="oh-stat-val" style="color: var(--accent);">38</span><span class="oh-stat-lbl">commits</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roles -->
+  <div class="roles-row">
+    <div class="roles-col">
+      <h3>Human role</h3>
+      <div class="roles-pills">
+        <span class="rpill h">Domain selection</span>
+        <span class="rpill h">Brand rejection</span>
+        <span class="rpill h">Visual direction</span>
+        <span class="rpill h">Reference uploads</span>
+        <span class="rpill h">Commercial depth push</span>
+        <span class="rpill h">Architecture pivot</span>
+        <span class="rpill h">Screenshot reviews</span>
+        <span class="rpill h">Editorial critique</span>
+        <span class="rpill h">5-batch overhaul steering</span>
+        <span class="rpill h">Persona testing</span>
+      </div>
+    </div>
+    <div class="roles-col">
+      <h3>AI role</h3>
+      <div class="roles-pills">
+        <span class="rpill a">Industry research</span>
+        <span class="rpill a">15k-word spec</span>
+        <span class="rpill a">24k lines of code</span>
+        <span class="rpill a">166 source files</span>
+        <span class="rpill a">15 parallel agents</span>
+        <span class="rpill a">Self-audit (6 bugs)</span>
+        <span class="rpill a">Self-audit (43 design fixes)</span>
+        <span class="rpill a">PDF proposals</span>
+        <span class="rpill a">Financial math</span>
+        <span class="rpill a">Video frame extraction</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider" style="margin-bottom: 80px;"></div>
+
+<!-- Timeline -->
+<div class="timeline" id="s-timeline">
+  <h2>Timeline</h2>
+  <div class="tl-scroll">
+  <div class="tl-track">
+    <div class="tl-item done">
+      <div class="tl-name">00 · Ideation</div>
+      <div class="tl-desc">Brand, design, data model</div>
+      <div class="tl-meta"><strong>Mar 17</strong> · 3h</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">01 · Scaffold</div>
+      <div class="tl-desc">.context/, CLAUDE.md</div>
+      <div class="tl-meta"><strong>Mar 17</strong></div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">02 · Core</div>
+      <div class="tl-desc">13 routes, design system</div>
+      <div class="tl-meta"><strong>Mar 17</strong> · ~5h</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">03 · Configurator</div>
+      <div class="tl-desc">9 steps, finance, PDF</div>
+      <div class="tl-meta"><strong>Mar 18</strong> · ~6.5h</div>
+    </div>
+    <div class="tl-item done">
+      <div class="tl-name">04 · Ownership</div>
+      <div class="tl-desc">Auth, 10 pages, fleet</div>
+      <div class="tl-meta"><strong>Mar 19</strong> · ~2h</div>
+    </div>
+    <div class="tl-item done current">
+      <span class="tl-marker-label">We are here</span>
+      <div class="tl-name">05 · Deploy</div>
+      <div class="tl-desc">Docker, App Runner</div>
+      <div class="tl-meta"><strong>Mar 19</strong></div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-name">06 · Agent</div>
+      <div class="tl-desc">4 modes, 14 intents</div>
+      <div class="tl-meta">Next</div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-name">07 · Dealer portal</div>
+      <div class="tl-desc">Leads, context bundles</div>
+      <div class="tl-meta"></div>
+    </div>
+    <div class="tl-item future" style="padding-right: 0;">
+      <div class="tl-name">08 · Backoffice</div>
+      <div class="tl-desc">Telemetry, governance</div>
+      <div class="tl-meta"></div>
+    </div>
+  </div>
+  </div><!-- /.tl-scroll -->
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- JOURNEY CURVE -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="journey-section">
+  <div class="journey-header">
+    <div class="journey-label">Confidence and momentum over time</div>
+    <div class="journey-legend" style="opacity: 0.5; margin-top: 8px;">
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #2D8A56;"></div> Breakthrough</div>
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #C44B3F;"></div> Setback</div>
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #1D1D1F;"></div> Checkpoint</div>
+      <div class="journey-legend-item"><div class="journey-legend-dot" style="background: #0055FF;"></div> Current</div>
+    </div>
+  </div>
+<div class="journey-scroll-outer">
+  <div class="journey-svg-wrap">
+    <svg viewBox="-60 -20 1320 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMid meet">
+      <!-- Vertical grid lines — aligned to phase start positions -->
+      <line x1="70" y1="-20" x2="70" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="380" y1="-20" x2="380" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="440" y1="-20" x2="440" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="620" y1="-20" x2="620" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="860" y1="-20" x2="860" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+      <line x1="1040" y1="-20" x2="1040" y2="290" stroke="#E5E5E5" stroke-width="0.5"/>
+
+      <!-- Horizontal reference lines -->
+      <line x1="-60" y1="60" x2="1260" y2="60" stroke="#E5E5E5" stroke-width="0.5" stroke-dasharray="2,6"/>
+      <line x1="-60" y1="120" x2="1260" y2="120" stroke="#E5E5E5" stroke-width="0.5" stroke-dasharray="2,6"/>
+
+      <!-- Baseline — extends beyond edges -->
+      <line x1="-60" y1="180" x2="1260" y2="180" stroke="#D9D7D4" stroke-width="1"/>
+
+      <!-- Phase labels below baseline -->
+      <text x="70" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">00 IDEATION</text>
+      <text x="70" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 17</text>
+      <text x="380" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">01 SCAFFOLD</text>
+      <text x="380" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 17</text>
+      <text x="440" y="290" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">02 CORE</text>
+      <text x="440" y="305" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 17</text>
+      <text x="620" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">03 CONFIGURATOR</text>
+      <text x="620" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 18</text>
+      <text x="860" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">04 OWNERSHIP</text>
+      <text x="860" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 19</text>
+      <text x="1040" y="275" font-size="10" fill="#BBBAB8" font-family="Inter, sans-serif" font-weight="500" letter-spacing="0.06em">05 DEPLOY</text>
+      <text x="1040" y="290" font-size="9" fill="#D4D3D0" font-family="Inter, sans-serif">Mar 19</text>
+
+      <!-- Main curve — clean arcs between real inflection points only -->
+      <path d="M70,180
+        C90,180 110,210 130,205
+        C150,200 180,78 210,78
+        C225,78 235,120 245,120
+        C258,120 290,95 310,95
+        C325,95 335,72 342,68
+        C355,62 365,54 380,50
+        C395,46 410,44 420,44
+        C445,44 462,48 475,48
+        C490,48 498,44 505,44
+        C518,44 528,40 535,40
+        C560,40 590,80 620,110
+        C650,140 680,180 700,180
+        C720,180 770,90 815,65
+        C838,52 850,55 862,55
+        C878,55 892,58 905,58
+        C925,58 942,46 955,42
+        C975,35 1010,28 1040,24
+        C1060,22 1080,20 1098,20"
+        fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- ── Primary inflection points (labeled) ── -->
+
+      <!-- "Lacks depth" -->
+      <circle cx="130" cy="205" r="5" fill="#C44B3F"/>
+      <text x="130" y="225" font-size="9.5" fill="#C44B3F" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">"Lacks depth"</text>
+
+      <!-- Nordén born — space above, no leader needed -->
+      <circle cx="210" cy="78" r="5" fill="#2D8A56"/>
+      <text x="210" y="68" font-size="9.5" fill="#2D8A56" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Nordén born</text>
+
+      <!-- Spec complete — space above, no leader needed -->
+      <circle cx="380" cy="50" r="5" fill="#1D1D1F"/>
+      <text x="380" y="40" font-size="9.5" fill="#1D1D1F" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Spec complete</text>
+
+      <!-- Visual overhaul — space above, no leader needed -->
+      <circle cx="535" cy="40" r="5" fill="#2D8A56"/>
+      <text x="535" y="30" font-size="9.5" fill="#2D8A56" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Visual overhaul</text>
+
+      <!-- 6 bugs found — needs leader: on baseline, label goes below -->
+      <circle cx="700" cy="180" r="5" fill="#C44B3F"/>
+      <line x1="700" y1="187" x2="700" y2="210" stroke="#C44B3F" stroke-width="0.75" stroke-dasharray="2,3"/>
+      <text x="700" y="222" font-size="9.5" fill="#C44B3F" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">6 bugs found</text>
+
+      <!-- 93 pages — space above, no leader needed -->
+      <circle cx="955" cy="42" r="5" fill="#2D8A56"/>
+      <text x="955" y="32" font-size="9.5" fill="#2D8A56" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">93 pages</text>
+
+      <!-- Deployed -->
+      <circle cx="1098" cy="20" r="5" fill="#0055FF"/>
+      <text x="1098" y="10" font-size="9.5" fill="#0055FF" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">Deployed (3/6)</text>
+
+      <!-- ── Secondary moments (smaller, lighter) ── -->
+
+      <!-- Dark visual rejected — space below -->
+      <circle cx="245" cy="120" r="3" fill="#C44B3F" opacity="0.5"/>
+      <text x="245" y="138" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Visual rejected</text>
+
+      <!-- UI guide — needs leader: curve nearby, push down -->
+      <circle cx="310" cy="95" r="3" fill="#D4920B" opacity="0.5"/>
+      <line x1="310" y1="100" x2="310" y2="118" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="310" y="128" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">UI guide</text>
+
+      <!-- Slot architecture — needs leader: crowded area, push up-left -->
+      <circle cx="342" cy="68" r="3" fill="#0055FF" opacity="0.5"/>
+      <line x1="342" y1="63" x2="334" y2="42" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="331" y="36" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="end">Slot system</text>
+
+      <!-- .context/ — needs leader: crowded area, push up -->
+      <circle cx="420" cy="44" r="3" fill="#1D1D1F" opacity="0.4"/>
+      <line x1="420" y1="39" x2="420" y2="20" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="420" y="14" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">.context/</text>
+
+      <!-- 13 routes — needs leader: crowded, push up-right -->
+      <circle cx="475" cy="48" r="3" fill="#2D8A56" opacity="0.5"/>
+      <line x1="475" y1="43" x2="483" y2="22" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="486" y="16" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="start">13 routes</text>
+
+      <!-- Photography — needs leader: between two close labels -->
+      <circle cx="505" cy="44" r="3" fill="#2D8A56" opacity="0.5"/>
+      <line x1="505" y1="49" x2="505" y2="65" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="505" y="75" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Photography</text>
+
+      <!-- Design drift — needs leader: curve crosses through label area -->
+      <circle cx="620" cy="110" r="3" fill="#D4920B" opacity="0.5"/>
+      <line x1="620" y1="105" x2="620" y2="82" stroke="#BBBAB8" stroke-width="0.5" stroke-dasharray="2,3"/>
+      <text x="620" y="76" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Design drift</text>
+
+      <!-- 65 pages — space above -->
+      <circle cx="815" cy="65" r="3" fill="#2D8A56" opacity="0.5"/>
+      <text x="815" y="55" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">65 pages</text>
+
+      <!-- Auth — space below -->
+      <circle cx="862" cy="55" r="3" fill="#1D1D1F" opacity="0.4"/>
+      <text x="862" y="75" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">Auth</text>
+
+      <!-- 10 pages — space above -->
+      <circle cx="905" cy="58" r="3" fill="#2D8A56" opacity="0.5"/>
+      <text x="905" y="48" font-size="8" fill="#9A9A9A" font-family="Inter, sans-serif" text-anchor="middle">10 pages</text>
+
+    </svg>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PHASE DETAILS -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="phases" id="s-phases">
+
+  <div style="margin-bottom: 64px;">
+    <h2 style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px;">How it unfolded</h2>
+    <p style="font-size: 16px; color: var(--text-secondary); max-width: 640px; line-height: 1.5;">A phase-by-phase account of the key moments, decisions, and turning points, from the first prompt to 93 deployed pages.</p>
+  </div>
+
+  <!-- Act 0: Ideation -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">00</span>
+        <span class="phase-title">Ideation</span>
+      </div>
+      <div class="phase-meta-inline"><span>Spec brainstorm and brand definition</span><span>Mar 17</span><span>~3h</span><span>Claude Chat</span></div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <div class="moment-card climb">
+          <div class="moment-sentiment">&#8599; Loading context</div>
+        <div class="moment-title">4 source files + a video, ingested in 20 minutes</div>
+        <div class="moment-desc">The conversation started by providing Claude with the full strategic definition, a 3-minute concept video (Claude extracted 62 frames), and the core README. The AI synthesized everything and confirmed understanding before proceeding. This "context loading" step set the tone: the AI would be a collaborator, not a blank page.</div>
+        <div class="moment-metric">Input: <span>Concept definition + README + concept video + UI guide</span></div>
+      </div>
+      <div class="moment-card climb">
+        <div class="moment-sentiment">&#8599; Scoping</div>
+        <div class="moment-title">Automotive chosen: the hardest industry to crack</div>
+        <div class="moment-desc">Claude proposed four domains: industrial, financial services, smart buildings, automotive. The choice was automotive, specifically because OEMs are heavily dependent on dealers, making it nearly impossible to own the customer experience end-to-end. A complex enough domain to stress-test the concept. All 4 personas chosen, live LLM (not scripted).</div>
+        <div class="moment-metric">Decision: <span>The domain was chosen for its difficulty, not its ease</span></div>
+      </div>
+      <div class="moment-card valley">
+        <div class="moment-sentiment">&#8595; First pushback</div>
+        <div class="moment-title">"It lacks depth and reality. Think like a senior marketeer."</div>
+        <div class="moment-desc">Claude proposed "NEXON Motors" with a conceptual brand description covering positioning, character, and visual direction. It was too shallow. The feedback was direct: do research on real auto industry websites, their marketing, the buyer journey, the sales, the after-sales, the campaigns. Would this website actually convert? This was the first course correction. Claude had been thinking like a product designer, not a marketeer.</div>
+        <div class="moment-metric">Lesson: <span>AI defaults to conceptual. Push it toward commercial reality.</span></div>
+      </div>
+      <div class="moment-card peak">
+        <div class="moment-sentiment">&#8593; Breakthrough</div>
+        <div class="moment-title">Research-driven rework produced Nordén Motors</div>
+        <div class="moment-desc">After the pushback, Claude researched Cox Automotive buyer journey studies, WardsAuto on omnichannel trends, OEM website structures (Volvo, Genesis, BMW), seasonal campaign strategies. It came back with a fundamentally deeper proposal: Nordén Motors (Swedish, 1963), 6 models across 3 powertrains, full commercial structure, an active "Seasons Change" campaign, after-sales as a first-class section. The difference was night and day.</div>
+        <div class="moment-metric">Impact: <span>Research turned a concept into a believable business</span></div>
+      </div>
+      <div class="moment-card valley">
+        <div class="moment-sentiment">&#8595; Rejected</div>
+        <div class="moment-title">Dark + copper visual direction: "Too dark/serious"</div>
+        <div class="moment-desc">Claude proposed a deep charcoal foundation with warm copper accent. It was rejected immediately: too heavy for the Scandinavian positioning. Claude came back with three alternatives: Scandinavian Light (white, bold blue), Progressive Warmth (amber/gold), Electric Energy (luminous gradients). Option A, Scandinavian Light, was the clear winner.</div>
+        <div class="moment-metric">Pattern: <span>Give the AI 3 options, not 1. Decisions are faster with contrast.</span></div>
+      </div>
+      <div class="moment-card climb">
+        <div class="moment-sentiment">&#8599; Deepening</div>
+        <div class="moment-title">Data depth and configurator pushed to commercial grade</div>
+        <div class="moment-desc">Two pushbacks in sequence: vehicle data was too thin (around 20 fields per trim, expanded to around 100 including competitive context), and the configurator needed to be functional, not decorative. Users should leave with a proposal they can act on. This added real finance math (lease residuals, money factors, APR by credit tier), PDF generation, and inventory matching.</div>
+        <div class="moment-metric">Principle: <span>"Functional" means someone could bring the output to a dealer</span></div>
+      </div>
+      <div class="moment-card valley">
+        <div class="moment-sentiment">&#8595; Self-critique</div>
+        <div class="moment-title">UI guide exposed the spec's design weaknesses</div>
+        <div class="moment-desc">A 26-page design field guide ("The Craft of Distinct Web UI") was uploaded. Claude read it, then performed a self-critique of its own spec. The verdict was harsh: Inter at 16px was called out as "literally the definition of design default," typography scale too conservative (3:1 vs. recommended 5:1+), no signature motion moment, and it failed the identity test: "If you removed the logo, would a user still know whose site this is?"</div>
+        <div class="moment-metric">Moment: <span>The AI critiquing its own work, honestly</span></div>
+      </div>
+      <div class="moment-card climb">
+        <div class="moment-sentiment">&#8599; Resolution</div>
+        <div class="moment-title">The font discussion: from Inter to Switzer via 6 alternatives</div>
+        <div class="moment-desc">The Inter concern triggered an extended back-and-forth. Claude presented 6 alternatives with tradeoffs: keep Inter, commercial options (Söhne, Graphik), newer free options (Instrument Sans, Geist), DM Sans (becoming overused), and Switzer (same foundry as Satoshi). Claude recommended Switzer for the single-foundry coherence argument: shared x-heights, related curves, proportional weights. Accepted.</div>
+        <div class="moment-metric">Decision: <span>Satoshi + Switzer, invisible coherence from one foundry</span></div>
+      </div>
+      <div class="moment-card peak">
+        <div class="moment-sentiment">&#8593; Major pivot</div>
+        <div class="moment-title">"Content can't be hardcoded": the biggest architectural shift</div>
+        <div class="moment-desc">The single most important insight of the entire conversation: if the agent will modify content, layout, and visibility based on context, then the content architecture can't be hardcoded in JSX. This changed the entire frontend approach. Claude designed a slot-based page composition system: pages become templates with named slots, each with a default + conditional variants, resolved at render time by a context engine the agent participates in.</div>
+        <div class="moment-metric">Impact: <span>Entire frontend redesigned around orchestratable content</span></div>
+      </div>
+      <div class="moment-card climb">
+        <div class="moment-sentiment">&#8599; Refinement</div>
+        <div class="moment-title">Agent UI: 5 refinements in 25 minutes</div>
+        <div class="moment-desc">The final sprint: agent as floating centered bar (not full-width), 3-state machine (bar → sidebar → bubble), 12px border-radius as a documented exception to the sharp-corner rule ("floating elements operate by different visual physics"), scroll-up recovery with 800ms delay, multi-provider LLM support, 4-tier token budget system, and ModifiableText with scope controls. Each refinement built on the last. This is where conversation-as-design-tool shined.</div>
+        <div class="moment-metric">Output: <span>15,000-word spec, the project's DNA, produced in one session</span></div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context Scaffold -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">01</span>
+        <span class="phase-title">Scaffold</span>
+      </div>
+      <div class="phase-meta-inline"><span>Context and memory architecture</span><span>Mar 17</span><span>Claude Code</span><span>Cursor</span></div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <div class="moment-card climb">
+          <div class="moment-sentiment">&#8599; Strategic</div>
+          <div class="moment-title">The .context/ system: giving AI memory</div>
+        <div class="moment-desc">Before writing any code, built a structured knowledge base: status.md (current state), decisions.md (rationale log), failed-approaches.md (mistake prevention), conventions.md (design rules), architecture.md (system map). Auto-update rules enforced after every change. This wasn't project management; it was giving the AI a persistent working memory across sessions.</div>
+        <div class="moment-metric">Files: <span>9 context files + CLAUDE.md + .cursor/rules + archive system</span></div>
+      </div>
+      <div class="moment-card climb">
+        <div class="moment-sentiment">&#8599; Foundation</div>
+        <div class="moment-title">Spec ingestion: 2,581 lines decomposed</div>
+        <div class="moment-desc">The full spec was broken into structured .context/ files so every AI session would start with the right knowledge. Design tokens, naming conventions, file organization, motion principles: all codified as constraints, not guidelines. Non-negotiable rules that would prevent drift under velocity.</div>
+        <div class="moment-metric">Insight: <span>Constraints designed for AI consumption, not just human readability</span></div>
+      </div>
+      <div class="moment-card steady">
+        <div class="moment-sentiment">&#8594; Deliberate</div>
+        <div class="moment-title">Parallel agent strategy designed</div>
+        <div class="moment-desc">Planned the execution model: split work into parallel agents in isolated git worktrees with strict file-path disjointness. 02 Core used 3 agents, 03 Configurator scaled to 15. Each wave's agents had zero file conflicts. Review agents ran last to catch cross-agent inconsistencies.</div>
+        <div class="moment-metric">Architecture: <span>3-agent 02 Core, 15-agent 03 Configurator, sequential merge</span></div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 1 -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">02</span>
+        <span class="phase-title">Core website</span>
+      </div>
+      <div class="phase-meta-inline"><span>Website and data layer</span><span>Mar 17</span><span>~5h</span><span>Claude Code</span><span>Cursor</span></div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; Peak</div>
+          <div class="moment-title">30 commits in one day: zero to a real site</div>
+        <div class="moment-desc">Design system, UI library, data layer (6 models, 8 dealers, 85 inventory, 8 offers), 13 routes, all generated by parallel agents and merged. The project went from empty repo to "this looks like a real automotive brand" in a single session. The AI got this almost entirely right on the first pass.</div>
+        <div class="moment-metric">Output: <span>30 commits, 13 pages, 30+ components, 0 TS errors</span></div>
+      </div>
+      <div class="moment-card peak">
+        <div class="moment-sentiment">&#8593; Emotional peak</div>
+        <div class="moment-title">Photography transformed everything</div>
+        <div class="moment-desc">Swapping gray placeholder divs for real vehicle photography was the single biggest emotional shift of the entire project. The site went from "prototype" to "believable" in one commit. 37 curated images across 6 models. For stakeholder buy-in and team morale, visual fidelity mattered more than functional completeness.</div>
+        <div class="moment-metric">Impact: <span>The moment the project felt real</span></div>
+      </div>
+      <div class="moment-card climb">
+        <div class="moment-sentiment">&#8599; Iterative</div>
+        <div class="moment-title">Visual overhaul: 5 batches of editorial redesign</div>
+        <div class="moment-desc">This required the most human steering. The AI generated competent layouts, but "opinionated brand" required multiple rounds of reference screenshots, detailed critique, and re-prompting. Typography-led compositions, container-breaking layouts, dark surfaces: each batch involved reviewing, pushing back, and guiding toward the vision.</div>
+        <div class="moment-metric">Effort: <span>Most human-intensive phase. Design taste can't be delegated.</span></div>
+      </div>
+      <div class="moment-card steady">
+        <div class="moment-sentiment">&#8594; Systematic</div>
+        <div class="moment-title">Motion, SEO, and exhaustive audit</div>
+        <div class="moment-desc">Scroll-reveal animations, counter effects, OpenGraph metadata, custom 404 pages. Then a pixel-level audit: off-palette colors caught (#A0A0A0 instead of #9A9A9A), missing font-display classes, inconsistent transitions. The AI did the audit and self-corrected, which proved to be an effective pattern.</div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">03</span>
+        <span class="phase-title">Configurator</span>
+      </div>
+      <div class="phase-meta-inline"><span>Build and price, offers, CPO</span><span>Mar 18</span><span>~6.5h</span><span>Claude Code</span></div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <div class="moment-card peak">
+          <div class="moment-sentiment">&#8593; Peak</div>
+          <div class="moment-title">9-step configurator: the hardest thing, delivered clean</div>
+        <div class="moment-desc">Model, trim, exterior, interior, packages, accessories, protection, finance, summary. Real lease/finance calculations, PDF proposal, running total bar. The most architecturally complex feature: Zustand store, downstream reset cascades, 6 UI primitives, real financial math. The AI handled the complexity well when given precise requirements.</div>
+        <div class="moment-metric">Output: <span>9 steps + store + PDF + 6 primitives = one session</span></div>
+      </div>
+      <div class="moment-card valley">
+        <div class="moment-sentiment">&#8595; Valley</div>
+        <div class="moment-title">6 bugs surfaced by systematic review</div>
+        <div class="moment-desc">Lease term mismatch (UI offered 48mo, data only had 24/36/39), stale closure in protection plan loop, bare JSX fragments missing keys, negative payments when trade-in exceeded price. All subtle, all caused by the AI making reasonable assumptions that didn't match the data. The review agent caught what the build agents missed.</div>
+        <div class="moment-metric">Lesson: <span>AI is confident but not always consistent with its own data</span></div>
+      </div>
+      <div class="moment-card valley">
+        <div class="moment-sentiment">&#8595; Valley</div>
+        <div class="moment-title">Design audit: 12 files drifted from the system</div>
+        <div class="moment-desc">Hardcoded hex instead of tokens, off-palette colors, missing font classes, non-motion-safe transitions, missing focus states. Despite the constraints living in .context/conventions.md, the parallel build agents drifted under velocity. The more agents working simultaneously, the more drift accumulated.</div>
+        <div class="moment-metric">Lesson: <span>More parallelism = more drift. Audit agents are the antidote.</span></div>
+      </div>
+      <div class="moment-card climb">
+        <div class="moment-sentiment">&#8599; Recovery</div>
+        <div class="moment-title">CPO, offers, and commercial layer complete</div>
+        <div class="moment-desc">43 CPO vehicles, eligibility checker with live incentive math, payment calculator wired to real finance data. The fix-and-recover cycle after the bugs was fast: once identified, the AI fixed issues cleanly and the momentum returned quickly.</div>
+        <div class="moment-metric">Output: <span>65 total pages, zero build errors</span></div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">04</span>
+        <span class="phase-title">Ownership</span>
+      </div>
+      <div class="phase-meta-inline"><span>Auth, service, parts, EV, recalls, fleet</span><span>Mar 19</span><span>~2h</span><span>Claude Code</span></div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <div class="moment-card climb">
+          <div class="moment-sentiment">&#8599; Smooth</div>
+          <div class="moment-title">Auth system worked on first try</div>
+        <div class="moment-desc">LoginModal, UserMenu, AuthGuard, hydration skeleton: a cross-cutting concern that touched header, mobile nav, and every protected page. It worked cleanly on the first pass, which was surprising. The .context/ system meant the AI already understood the component hierarchy and patterns from previous phases.</div>
+        <div class="moment-metric">Insight: <span>Context accumulation made later phases easier</span></div>
+      </div>
+      <div class="moment-card peak">
+        <div class="moment-sentiment">&#8593; Peak</div>
+        <div class="moment-title">10 ownership pages in one session</div>
+        <div class="moment-desc">My Garage, service center + 5-step booking wizard, parts catalog (42 items, 5 categories), EV resources with live savings calculator, support hub with 16 articles, recall center with VIN lookup. Each page data-driven, all 4 personas tested. By 04 Ownership the patterns were so established that the AI could produce pages at high speed with minimal steering.</div>
+        <div class="moment-metric">Output: <span>10 pages + 16 articles + 4 persona paths = one session</span></div>
+      </div>
+      <div class="moment-card peak">
+        <div class="moment-sentiment">&#9733; Milestone</div>
+        <div class="moment-title">93 pages: 04 Ownership complete</div>
+        <div class="moment-desc">tsc --noEmit clean. npm run build clean. Every route renders. Every link verified. Every persona tested. Cross-linking check found 2 missing nav links that were fixed immediately. The foundation is solid enough to build the agent layer on without fear.</div>
+        <div class="moment-metric">Status: <span>Ready for 06 Agent</span></div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deployment -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-header-row">
+        <span class="phase-number">05</span>
+        <span class="phase-title">Deploy</span>
+      </div>
+      <div class="phase-meta-inline"><span>Company environment</span><span>Mar 19</span><span>AWS App Runner</span><span>Docker</span></div>
+    </div>
+    <div class="moments-wrap">
+      <div class="vline vline-1"></div>
+      <div class="vline vline-2"></div>
+      <div class="moments-grid">
+        <div class="moment-card steady">
+          <div class="moment-sentiment">&#8594; Team effort</div>
+          <div class="moment-title">Colleague fast-tracked safe deployment</div>
+          <div class="moment-desc">A colleague created the Dockerfile, GitHub Actions CI/CD pipeline, and AWS App Runner configuration with basic auth proxy, enabling the prototype to be deployed to a company-controlled environment. This wasn't AI-generated. It was a team member recognizing a need and solving it fast.</div>
+          <div class="moment-metric">Stack: <span>Docker + GitHub Actions + AWS App Runner + auth proxy</span></div>
+        </div>
+      <div class="moment-card steady">
+        <div class="moment-sentiment">&#8594; Checkpoint</div>
+        <div class="moment-title">Shareable URL, but still the foundation</div>
+        <div class="moment-desc">The prototype is now accessible to stakeholders, which is valuable for early feedback. But what's deployed is the stage, not the performance. The agent layer, dealer portal, and backoffice are still ahead: those are the pieces that prove the thesis.</div>
+        <div class="moment-metric">Status: <span>Ready for 06 Agent. The hard part starts now.</span></div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-divider" style="margin-bottom: 80px;"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- KEY FINDINGS -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="findings-section" id="s-findings">
+  <h2>Key findings</h2>
+  <p class="findings-subtitle">What this project revealed about working with AI tools across ideation, execution, and quality control.</p>
+
+  <div class="findings-wrap">
+    <div class="vline vline-1"></div>
+    <div class="vline vline-2"></div>
+    <div class="findings-grid">
+    <div class="finding-card positive">
+      <div class="finding-number">01</div>
+      <div class="finding-tag">Worked well</div>
+      <div class="finding-title">AI produces structural code at near-zero error rate</div>
+      <div class="finding-evidence">30 commits of typed code in one day. Data layers, Zustand stores, route generation, financial calculations: all clean on first pass when requirements were precise.</div>
+      <div class="finding-so-what">So what: <span>Structural work can be delegated with confidence. Focus human time elsewhere.</span></div>
+    </div>
+    <div class="finding-card negative">
+      <div class="finding-number">02</div>
+      <div class="finding-tag">Needs attention</div>
+      <div class="finding-title">AI is better at finding its own mistakes than preventing them</div>
+      <div class="finding-evidence">Build agents introduced 6 bugs and 43 design violations. Review agents caught all of them. Fixing took minutes. The bottleneck was always identifying, never fixing.</div>
+      <div class="finding-so-what">So what: <span>Build audits into the workflow, not as afterthoughts. Detection > prevention.</span></div>
+    </div>
+    <div class="finding-card negative">
+      <div class="finding-number">03</div>
+      <div class="finding-tag">Needs attention</div>
+      <div class="finding-title">Visual design taste cannot be delegated</div>
+      <div class="finding-evidence">The visual overhaul required 5 batches of back-and-forth with reference screenshots and detailed critique. AI produced competent layouts but defaulted to safe, template-like compositions.</div>
+      <div class="finding-so-what">So what: <span>AI executes design systems. Humans originate distinctive identities.</span></div>
+    </div>
+    <div class="finding-card negative">
+      <div class="finding-number">04</div>
+      <div class="finding-tag">Needs attention</div>
+      <div class="finding-title">More parallelism = more inconsistency</div>
+      <div class="finding-evidence">15 parallel agents = 15 slightly different interpretations of the design system. Hardcoded hex values, missed font classes, forgotten motion-safe prefixes. The .context/ system helped but wasn't bulletproof.</div>
+      <div class="finding-so-what">So what: <span>Scale execution and scale quality checks together. Always.</span></div>
+    </div>
+    <div class="finding-card positive">
+      <div class="finding-number">05</div>
+      <div class="finding-tag">Worked well</div>
+      <div class="finding-title">AI memory infrastructure pays compound returns</div>
+      <div class="finding-evidence">04 Ownership was dramatically faster than 02 Core. The .context/ files accumulated enough project knowledge that the AI needed less steering per feature. Auth worked first try because the AI already knew the patterns.</div>
+      <div class="finding-so-what">So what: <span>Front-load the memory system. The investment compounds over time.</span></div>
+    </div>
+    <div class="finding-card neutral">
+      <div class="finding-number">06</div>
+      <div class="finding-tag">Insight</div>
+      <div class="finding-title">Different AI tools for different phases</div>
+      <div class="finding-evidence">Claude Chat for brainstorming (3h ideation). Claude Code for parallel execution (15 agents). Cursor for targeted edits. Cowork for meta-work. No single tool excelled at everything.</div>
+      <div class="finding-so-what">So what: <span>The workflow is: brainstorm → scaffold → build → audit → fix → ship.</span></div>
+    </div>
+    <div class="finding-card positive">
+      <div class="finding-number">07</div>
+      <div class="finding-tag">Worked well</div>
+      <div class="finding-title">Pushback is the highest-leverage human input</div>
+      <div class="finding-evidence">10 pushbacks during ideation transformed a generic concept into a commercially-grounded product. "Lacks depth" produced the brand. "Too dark" produced the visual. "Can't be hardcoded" redesigned the frontend.</div>
+      <div class="finding-so-what">So what: <span>The AI's first answer is rarely its best. Keep raising the bar.</span></div>
+    </div>
+    <div class="finding-card neutral">
+      <div class="finding-number">08</div>
+      <div class="finding-tag">Open question</div>
+      <div class="finding-title">Open question: where does AI-generated design plateau?</div>
+      <div class="finding-evidence">The site looks professional. But editorial compositions, container-breaking layouts, and typographic drama all came from human direction. The AI executed them, it didn't originate them.</div>
+      <div class="finding-so-what">So what: <span>Is this a tooling gap or a fundamental limitation? We don't know yet.</span></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="section-divider" style="margin-bottom: 80px;"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- HONEST ASSESSMENT -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="honest-section" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 20px;">
+  <div class="honest-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 48px;">
+    <div class="honest-left" style="padding-right: 48px;">
+      <div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); font-weight: 500; margin-bottom: 16px;">An honest look at the output</div>
+      <div style="font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px;">Competent,<br>but not yet distinctive.</div>
+      <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.6;">
+        93 pages, real financial math, a working configurator with PDF output. The structure is solid. The data layer is deep. The design system held.
+      </div>
+    </div>
+    <div class="honest-right" style="padding-left: 48px; border-left: 1px solid var(--border);">
+      <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+        But the site still reads more <strong style="color: var(--text);">"well-executed template"</strong> than <strong style="color: var(--text);">"this could only be Nordén."</strong> It lacks personality, rough edges, the unexpected moments that make a brand feel alive. Typography is used well but safely. Layouts are clean but predictable.
+      </div>
+      <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.6;">
+        And the content orchestration engine, the entire thesis, hasn't been built yet. <strong style="color: var(--text);">Everything so far is the stage. The performance hasn't started.</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- AI COLLABORATION INSIGHTS (dark section) -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="dark-section" id="s-collab">
+  <div class="section-inner">
+    <h2>The collaboration model that emerged</h2>
+    <p class="section-subtitle">Not planned upfront. This workflow emerged organically. Each step uses a different AI strength.</p>
+
+    <div class="collab-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;">
+      <div class="collab-cell" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">1</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">Brainstorm</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">Conversational ideation in Claude Chat. Human steers, AI researches + proposes.</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">3h · 10 pushbacks</div>
+      </div>
+      <div class="collab-cell" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">2</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">Scaffold</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">Structure context for AI memory. CLAUDE.md, .context/, auto-update rules, conventions.</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">9 files · 1 source of truth</div>
+      </div>
+      <div class="collab-cell" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">3</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">Parallel build</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">Isolated agents in git worktrees. File-path disjointness. Sequential merge.</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">Up to 15 agents</div>
+      </div>
+      <div class="collab-cell" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">4</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">Audit</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">Review agents check the build agents' work. Functional bugs, design drift, cross-linking.</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">6 bugs + 43 fixes caught</div>
+      </div>
+      <div class="collab-cell collab-cell--last" style="padding: 24px 18px; text-align: center;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px;">5</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--dark-text); margin-bottom: 6px;">Fix + ship</div>
+        <div style="font-size: 11px; color: var(--dark-secondary); line-height: 1.4;">All issues fixed in minutes. Deploy to company environment. Share with stakeholders.</div>
+        <div style="font-size: 10px; color: #6EA8FF; margin-top: 8px; letter-spacing: 0.04em; text-transform: uppercase;">93 pages deployed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- LEARNINGS -->
+<!-- ═══════════════════════════════════════ -->
+
+<div class="learnings" id="s-learnings">
+  <h2>What we'd tell ourselves at the start (so far)</h2>
+  <div class="learnings-wrap">
+    <div class="vline vline-1"></div>
+    <div class="vline vline-2"></div>
+    <div class="learning-grid">
+    <div class="learning-card">
+      <div class="learning-number">01</div>
+      <div class="learning-title">Push back on the AI early and often</div>
+      <div class="learning-text">10 pushbacks during ideation turned a generic concept into a commercially-grounded product. "It lacks depth" produced Nordén Motors. "Too dark" produced Scandinavian Light. "Can't be hardcoded" redesigned the entire frontend. The AI's first answer is rarely its best. Your job is to keep raising the bar.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">02</div>
+      <div class="learning-title">Invest in AI memory infrastructure</div>
+      <div class="learning-text">The .context/ system, CLAUDE.md, auto-update rules, and decision logs felt like overhead on day one. They became the reason 04 Ownership was 3x faster than 02 Core. Giving AI persistent memory across sessions is the single highest-leverage investment in an AI-assisted project.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">03</div>
+      <div class="learning-title">Use the right AI tool for each phase</div>
+      <div class="learning-text">Claude Chat for brainstorming. Claude Code for parallel execution. Cursor for targeted edits. Cowork for meta-work. Each tool has a sweet spot. The "spec → scaffold → build → audit" loop emerged because no single tool excelled at everything.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">04</div>
+      <div class="learning-title">Build audit agents into the workflow</div>
+      <div class="learning-text">The AI is better at finding its own mistakes than preventing them. Running review agents after build agents caught 6 bugs and 43 design violations. This isn't a nice-to-have: it's essential for AI-at-scale workflows. Prevention is hard; detection and fast fix is the pattern.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">05</div>
+      <div class="learning-title">Design taste can't be delegated</div>
+      <div class="learning-text">The visual overhaul was the most human-intensive phase. Reference screenshots, detailed critique, re-prompting. The AI executes design systems well but doesn't originate distinctive visual identities. Plan for more steering time on anything that requires brand opinion.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">06</div>
+      <div class="learning-title">More parallelism = more drift</div>
+      <div class="learning-text">15 parallel agents meant 15 slightly different interpretations of the same rules. Design tokens, font classes, motion prefixes: all drifted. The higher the parallelism, the more you need systematic auditing afterward. Scale execution and scale quality checks together.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-number">07</div>
+      <div class="learning-title">Colleagues still make the difference</div>
+      <div class="learning-text">The deployment pipeline wasn't AI-built. A colleague built it to fast-track getting the prototype into a secure, shareable environment. AI velocity and human judgment, initiative, and teamwork played different roles, and both mattered here.</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="footer-wrap">
+<div class="footer">
+  <div class="footer-note">
+    <strong>A note on how this report was built.</strong> This retrospective was built in approximately 4 hours using Claude Cowork, drawing on structured project data that was routinely captured throughout the build. That was only possible because of a deliberate investment in a memory and context system (.context/ files, decision logs, progress tracking, failed-approaches documentation) that recorded progress, decisions, and hurdles as they happened, not reconstructed after the fact. Without that system, this report would have required days of manual archaeology instead of a conversation.
+  </div>
+  <div class="footer-bottom">
+    <div>Building with AI: a mid-project retrospective</div>
+    <div class="footer-meta">
+      <span>Mar 19, 2026</span>
+      <span>joao.valente</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+// Align SVG x=70 (first vertical line) to the left edge of .journey-header text
+// The header is: max-width 1200px, auto margins, padding-left 40px
+// So content left edge = max(0, (viewport - 1200) / 2) + 40px
+// SVG viewBox "-60 -20 1320 320" rendered at 1260px wide:
+//   x=70 lands at (70 - (-60)) / 1320 * 1260 = 124.09px from SVG left
+// We need: paddingLeft + 124.09 = content left edge
+// => paddingLeft = content left edge - 124.09
+
+// ── Journey chart: align SVG x=70 to content left margin ──
+// Content left edge mirrors: max-width 1200px, margin auto, padding 40px (→32px @1024, →20px @640)
+function alignJourneyChart() {
+  const svgWrap = document.querySelector('.journey-svg-wrap');
+  if (!svgWrap) return;
+  const vw = window.innerWidth;
+  const hPad = vw <= 640 ? 20 : vw <= 1024 ? 32 : 40;
+  // Content left edge = where the journey-header text starts
+  const contentLeft = vw >= 1200 ? (vw - 1200) / 2 + hPad : hPad;
+  // SVG is 1260px wide, viewBox "-60 -20 1320 320"
+  // x=70 sits at (130/1320)*1260 = 124.09px from the SVG's left edge
+  const firstLinePx = 130 / 1320 * 1260; // 124.09
+  // offset = how far we need to shift the SVG left edge
+  // positive → pad-left pushes SVG right (wide screens)
+  // negative → margin-left pulls SVG left (narrow screens, eating into empty viewBox space)
+  const offset = contentLeft - firstLinePx;
+  if (offset >= 0) {
+    svgWrap.style.marginLeft = '0px';
+    svgWrap.style.paddingLeft = offset + 'px';
+  } else {
+    svgWrap.style.marginLeft = offset + 'px';
+    svgWrap.style.paddingLeft = '0px';
+  }
+  svgWrap.style.minWidth = (Math.max(0, offset) + 1260 + 80) + 'px';
+}
+
+alignJourneyChart();
+window.addEventListener('resize', alignJourneyChart);
+
+// ── Voodoo grids: rebuild hlines + update vline positions on resize ──
+// The 3-col/2-col/1-col breakpoints change row count, so hlines must be recalculated.
+// vlines are CSS-positioned but we nudge them here to match actual col count.
+function getCols(vw) {
+  if (vw <= 640)  return 1;
+  if (vw <= 1024) return 2;
+  return 3;
+}
+
+function buildGridLines() {
+  const vw = window.innerWidth;
+  const cols = getCols(vw);
+
+  document.querySelectorAll('.moments-wrap, .findings-wrap, .learnings-wrap').forEach(wrap => {
+    const grid = wrap.querySelector('.moments-grid, .findings-grid, .learning-grid');
+    if (!grid) return;
+
+    // Remove old hlines
+    wrap.querySelectorAll('.hline').forEach(el => el.remove());
+
+    // Update vlines
+    const vline1 = wrap.querySelector('.vline-1');
+    const vline2 = wrap.querySelector('.vline-2');
+    if (cols === 3) {
+      if (vline1) { vline1.style.left = '33.333%'; vline1.style.display = ''; }
+      if (vline2) { vline2.style.display = ''; }
+    } else if (cols === 2) {
+      if (vline1) { vline1.style.left = '50%'; vline1.style.display = ''; }
+      if (vline2) { vline2.style.display = 'none'; }
+    } else {
+      if (vline1) vline1.style.display = 'none';
+      if (vline2) vline2.style.display = 'none';
+    }
+
+    // Inject hlines at each row boundary
+    const cards = Array.from(grid.children);
+    const rows = Math.ceil(cards.length / cols);
+    for (let r = 1; r < rows; r++) {
+      const refCard = cards[r * cols];
+      if (!refCard) continue;
+      const hline = document.createElement('div');
+      hline.className = 'hline';
+      hline.style.top = refCard.offsetTop + 'px';
+      wrap.appendChild(hline);
+    }
+  });
+}
+
+buildGridLines();
+window.addEventListener('resize', buildGridLines);
+
+// ── Sticky TOC ──
+const tocBar = document.getElementById('tocBar');
+const tocSections = [
+  { id: 's-timeline', el: null },
+  { id: 's-phases', el: null },
+  { id: 's-findings', el: null },
+  { id: 's-collab', el: null },
+  { id: 's-learnings', el: null },
+];
+tocSections.forEach(s => s.el = document.getElementById(s.id));
+const tocItems = document.querySelectorAll('.toc-item');
+const headerEl = document.querySelector('.header-wrap');
+
+function updateToc() {
+  const scrollY = window.scrollY;
+  const headerBottom = headerEl.offsetTop + headerEl.offsetHeight;
+
+  // Show/hide bar
+  if (scrollY > headerBottom - 60) {
+    tocBar.classList.add('visible');
+  } else {
+    tocBar.classList.remove('visible');
+  }
+
+  // Highlight active section
+  let current = '';
+  tocSections.forEach(s => {
+    if (s.el && s.el.getBoundingClientRect().top <= 60) current = s.id;
+  });
+  tocItems.forEach(item => {
+    item.classList.toggle('active', item.getAttribute('href') === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', updateToc, { passive: true });
+updateToc();
+</script>
+
+</body>
+</html>
